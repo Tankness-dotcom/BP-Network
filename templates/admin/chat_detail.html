@@ -1,0 +1,103 @@
+{% extends "admin/base.html" %}
+{% block title %}Chat – {{ chat_sess.visitor_name or chat_sess.session_id[:10] }}{% endblock %}
+{% block topbar_title %}Chat Session{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>
+    <a href="{{ url_for('admin.chats') }}"
+       style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Chats</a>
+    {{ chat_sess.visitor_name or 'Anonymous Visitor' }}
+  </h2>
+  <span class="text-muted" style="font-size:.85rem;">
+    Started {{ chat_sess.started_at.strftime('%d %b %Y at %H:%M') }}
+  </span>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start;">
+
+  <!-- transcript -->
+  <div class="card">
+    <div class="card-header"><h3>Conversation Transcript</h3></div>
+    <div class="card-body" style="padding:.75rem;">
+
+      {% if messages %}
+      <div style="display:flex;flex-direction:column;gap:.6rem;max-height:600px;overflow-y:auto;padding:.5rem;">
+        {% for msg in messages %}
+        <div style="display:flex;{% if msg.sender == 'user' %}justify-content:flex-end{% else %}justify-content:flex-start{% endif %}">
+          <div style="max-width:72%;">
+            <div style="
+              padding:.6rem .9rem;
+              border-radius:1rem;
+              font-size:.88rem;
+              line-height:1.55;
+              {% if msg.sender == 'user' %}
+                background:linear-gradient(135deg,var(--teal),var(--teal-mid));
+                color:#fff;
+                border-bottom-right-radius:.25rem;
+              {% else %}
+                background:#f1f5f9;
+                color:var(--text);
+                border-bottom-left-radius:.25rem;
+              {% endif %}
+            ">{{ msg.body }}</div>
+            <div style="font-size:.68rem;color:var(--muted);margin-top:.2rem;
+                        {% if msg.sender == 'user' %}text-align:right{% endif %}">
+              {{ msg.sender | title }} · {{ msg.created_at.strftime('%H:%M') }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state" style="padding:2rem;">
+        <p>No messages in this session.</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- session info -->
+  <div class="card">
+    <div class="card-header"><h3>Session Info</h3></div>
+    <div class="card-body">
+      <div class="info-row">
+        <span class="label">Session ID</span>
+        <code style="font-size:.78rem;word-break:break-all;">{{ chat_sess.session_id }}</code>
+      </div>
+      <div class="info-row">
+        <span class="label">Visitor</span>
+        {{ chat_sess.visitor_name or '— Anonymous —' }}
+      </div>
+      <div class="info-row">
+        <span class="label">Email</span>
+        {% if chat_sess.visitor_email %}
+          <a href="mailto:{{ chat_sess.visitor_email }}">{{ chat_sess.visitor_email }}</a>
+        {% else %}—{% endif %}
+      </div>
+      <div class="info-row">
+        <span class="label">Messages</span>
+        <strong>{{ messages | length }}</strong>
+      </div>
+      <div class="info-row">
+        <span class="label">Started</span>
+        <time>{{ chat_sess.started_at.strftime('%d %b %Y, %H:%M') }}</time>
+      </div>
+      <div class="info-row">
+        <span class="label">Last Seen</span>
+        <time>{{ chat_sess.last_seen.strftime('%d %b %Y, %H:%M') }}</time>
+      </div>
+
+      {% if chat_sess.visitor_email %}
+      <hr class="divider">
+      <a href="{{ url_for('admin.tickets') }}?q={{ chat_sess.visitor_email }}"
+         class="btn btn-ghost btn-sm w-full" style="justify-content:center;">
+        🎫 View Their Tickets
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

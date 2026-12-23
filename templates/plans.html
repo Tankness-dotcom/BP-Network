@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}Boosted Speed Internet Plans – BP Network ICT Corporation{% endblock %}
+{% block meta_desc %}BP Network ICT Corporation Bongabon-Palayan City Branch — Boosted Speed Internet plans from ₱999 to ₱2,499/month.{% endblock %}
+
+{% block content %}
+
+<!-- hero banner matching the promo -->
+<section class="plans-hero" aria-labelledby="plans-hero-heading">
+  <div class="plans-hero-inner container">
+    <div class="plans-hero-text">
+      <div class="boosted-label" aria-hidden="true">
+        <span class="b-letter">B</span>OOSTED
+      </div>
+      <div class="boosted-label speed-line">
+        S<span class="b-letter">P</span>EED
+      </div>
+      <div class="boosted-internet">INTERNET</div>
+      <div class="boosted-new"><em>NEW</em> PLAN</div>
+      <div class="branch-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>
+        Bongabon-Palayan City Branch
+      </div>
+    </div>
+    <div class="plans-grid-promo" id="plans-list-heading">
+      {% set featured_idx = 2 %}
+      {% for plan in plans %}
+      <article class="promo-plan-card {% if loop.index0 == featured_idx %}featured{% endif %}"
+               aria-label="{{ plan.name }} – {{ plan.speed }} at ₱{{ '%.0f'|format(plan.price) }}/month">
+        <div class="promo-plan-label">PLAN</div>
+        <div class="promo-plan-price">₱{{ "%.0f"|format(plan.price) }}</div>
+        <div class="promo-plan-speed">{{ plan.speed }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- detailed plan cards -->
+<section class="section" aria-labelledby="detailed-plans-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="detailed-plans-heading">Choose Your Plan</h2>
+      <p>All plans include unlimited data, free installation, 24/7 support, and a free router.</p>
+    </div>
+
+    <div class="plan-grid">
+      {% for plan in plans %}
+      <article class="plan-card {% if loop.index == 3 %}featured{% endif %}"
+               aria-label="{{ plan.name }} detail card">
+        {% if loop.index == 3 %}
+          <div class="popular-tag">Most Popular</div>
+        {% endif %}
+        <h3>{{ plan.name }}</h3>
+        <div class="plan-speed">{{ plan.speed }}</div>
+        <div class="plan-price">₱{{ "%.0f"|format(plan.price) }}<span>/month</span></div>
+        <p class="plan-desc">{{ plan.description }}</p>
+        <ul class="plan-features">
+          <li>✓ Unlimited data</li>
+          <li>✓ Free installation</li>
+          <li>✓ Free router included</li>
+          <li>✓ 24/7 technical support</li>
+          {% if plan.price >= 1799 %}<li>✓ Static IP address</li>{% endif %}
+          {% if plan.price >= 2499 %}<li>✓ Business-grade priority line</li>{% endif %}
+        </ul>
+        <a href="{{ url_for('public.support') }}?category=inquiry"
+           class="btn btn-teal w-full" style="justify-content:center;">
+          Get This Plan
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- comparison table -->
+<section class="section" style="background:var(--white);padding-top:1rem;" aria-labelledby="compare-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="compare-heading">Plan Comparison</h2>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Internet plan comparison">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Speed</th>
+            <th>Monthly Price</th>
+            <th>Unlimited Data</th>
+            <th>Free Install</th>
+            <th>Static IP</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for plan in plans %}
+          <tr>
+            <td><strong>{{ plan.name }}</strong></td>
+            <td><span style="font-weight:700;color:var(--teal);">{{ plan.speed }}</span></td>
+            <td><strong style="color:var(--orange);">₱{{ "%.0f"|format(plan.price) }}</strong></td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">✅</td>
+            <td style="text-align:center;">{% if plan.price >= 1799 %}✅{% else %}—{% endif %}</td>
+            <td>
+              <a href="{{ url_for('public.support') }}?category=inquiry"
+                 class="btn btn-xs btn-teal">Get It</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="plans-cta">
+  <div class="container">
+    <h2 id="plans-cta">Not sure which plan fits you?</h2>
+    <p>Send us a message and our team will recommend the best option for your needs and location.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('public.support') }}?category=inquiry" class="btn btn-primary">Ask Us Now</a>
+      <a href="{{ url_for('public.support') }}?category=repair"  class="btn btn-outline">Report an Issue</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_head %}
+<style>
+/* ── plans hero banner ───────────────────────────────────── */
+.plans-hero {
+  background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 55%, var(--teal-mid) 100%);
+  padding: 3.5rem 1.25rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.plans-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.plans-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.plans-hero-text { flex-shrink: 0; }
+
+.boosted-label {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,.2);
+}
+
+.speed-line { color: #fff; }
+
+.b-letter {
+  color: var(--orange);
+  font-style: italic;
+  display: inline-block;
+}
+
+.boosted-internet {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,.2);
+}
+
+.boosted-new {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--orange);
+  margin-top: .3rem;
+}
+
+.boosted-new em { font-style: normal; color: var(--white); }
+
+.branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .75rem;
+  background: rgba(255,255,255,.92);
+  color: var(--teal-dark);
+  font-size: .82rem;
+  font-weight: 700;
+  padding: .35rem .9rem;
+  border-radius: 2rem;
+}
+
+/* promo plan cards grid */
+.plans-grid-promo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  flex: 1;
+  min-width: 260px;
+}
+
+@media (max-width: 600px) {
+  .plans-grid-promo { grid-template-columns: repeat(2, 1fr); }
+  .plans-hero-inner { gap: 1.5rem; }
+}
+
+.promo-plan-card {
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: .75rem;
+  padding: .85rem .75rem;
+  text-align: center;
+  transition: transform .2s, background .2s;
+  cursor: default;
+}
+
+.promo-plan-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.28); }
+
+.promo-plan-card.featured {
+  background: rgba(255,255,255,.95);
+  border-color: var(--white);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.promo-plan-label {
+  font-size: .62rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.8);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: .15rem;
+}
+
+.promo-plan-card.featured .promo-plan-label { color: var(--muted); }
+
+.promo-plan-price {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+
+.promo-plan-card.featured .promo-plan-price { color: var(--teal-dark); }
+
+.promo-plan-speed {
+  font-size: .75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  margin-top: .2rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.promo-plan-card.featured .promo-plan-speed { color: var(--orange); }
+
+/* feature list in plan cards */
+.plan-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 1.5rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.plan-features li { margin-bottom: .3rem; }
+
+.popular-tag {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: .5rem;
+}
+</style>
+{% endblock %}

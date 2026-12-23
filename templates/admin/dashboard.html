@@ -1,0 +1,190 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Overview</h2>
+  <span class="text-muted" style="font-size:.88rem;">Welcome back, {{ current_user.name }}</span>
+</div>
+
+<!-- DATE FILTER PILLS -->
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+  {% for label, value in [('All Time','all'),('Today','today'),('This Week','week'),('This Month','month')] %}
+  <a href="{{ url_for('admin.dashboard', period=value) }}"
+     class="btn btn-xs {% if period == value %}btn-teal{% else %}btn-ghost{% endif %}">
+    {{ label }}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- STAT CARDS -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ total_customers }}</div>
+      <div class="stat-label">Customers</div>
+    </div>
+  </div>
+  <div class="stat-card orange">
+    <div class="stat-icon">🎫</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ total_tickets }}</div>
+      <div class="stat-label">Total Tickets</div>
+    </div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-icon">🔴</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ open_tickets }}</div>
+      <div class="stat-label">Open Tickets</div>
+    </div>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-icon">🔄</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ in_progress }}</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon">✅</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ resolved }}</div>
+      <div class="stat-label">Resolved</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon">📶</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ total_plans }}</div>
+      <div class="stat-label">Active Plans</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📌</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ my_tickets }}</div>
+      <div class="stat-label">My Open Tickets</div>
+    </div>
+  </div>
+  {% if current_user.role == 'super_admin' %}
+  <div class="stat-card">
+    <div class="stat-icon">🔑</div>
+    <div class="stat-info">
+      <div class="stat-value">{{ total_users }}</div>
+      <div class="stat-label">Staff Users</div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- CHARTS ROW -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.75rem;" class="charts-row">
+
+  <!-- ticket categories bar chart -->
+  <div class="card">
+    <div class="card-header"><h3>Tickets by Category</h3></div>
+    <div class="card-body" style="padding-top:1rem;">
+      <canvas id="catChart" width="380" height="220" style="max-width:100%;" aria-label="Bar chart showing ticket counts per category"></canvas>
+    </div>
+  </div>
+
+  <!-- ticket status donut -->
+  <div class="card">
+    <div class="card-header"><h3>Ticket Status Breakdown</h3></div>
+    <div class="card-body" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+      <canvas id="statusChart" width="200" height="200" aria-label="Donut chart of ticket statuses"></canvas>
+      <div>
+        {% for label, val, color in [
+          ("Open",        open_tickets, "#f97316"),
+          ("In Progress", in_progress,  "#1a3caa"),
+          ("Resolved",    resolved,     "#16a34a"),
+          ("Closed",      closed,       "#94a3b8"),
+        ] %}
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.88rem;">
+          <span style="width:12px;height:12px;border-radius:50%;background:{{ color }};flex-shrink:0;"></span>
+          <span style="color:var(--muted);">{{ label }}</span>
+          <strong style="margin-left:auto;padding-left:1rem;">{{ val }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PLAN SUBSCRIBERS TABLE + RECENT TICKETS -->
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;" class="lower-row">
+
+  <!-- plan subscribers -->
+  <div class="card">
+    <div class="card-header"><h3>Plan Subscribers</h3></div>
+    <div class="card-body" style="padding:0;">
+      <table aria-label="Plan subscriber counts">
+        <thead>
+          <tr><th>Plan</th><th>Speed</th><th>Subscribers</th></tr>
+        </thead>
+        <tbody>
+          {% for plan in plans %}
+          <tr>
+            <td>{{ plan.name }}</td>
+            <td><span style="font-size:.8rem;color:var(--muted);">{{ plan.speed }}</span></td>
+            <td><strong>{{ plan.subscriber_count }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- recent tickets -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Recent Tickets</h3>
+      <a href="{{ url_for('admin.tickets') }}" class="btn btn-xs btn-outline" style="border-color:rgba(255,255,255,.4);font-size:.75rem;">View All</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <table aria-label="Recent support tickets">
+        <thead>
+          <tr><th>Ref</th><th>Name</th><th>Subject</th><th>Category</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for t in recent_tickets %}
+          <tr>
+            <td><a href="{{ url_for('admin.ticket_detail', tid=t.id) }}" style="font-weight:600;color:var(--teal);">{{ t.ref }}</a></td>
+            <td>{{ t.name }}</td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.subject }}</td>
+            <td><span class="badge badge-{{ t.category }}">{{ t.category | title }}</span></td>
+            <td><span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span></td>
+            <td style="font-size:.8rem;color:var(--muted);white-space:nowrap;">{{ t.created_at.strftime('%d %b %Y') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  window.BPChart.drawBar("catChart",
+    {{ cat_counts.keys() | list | tojson }},
+    {{ cat_counts.values() | list | tojson }},
+    ["#1a4a5c","#1a3caa","#f97316","#dc2626","#16a34a"]
+  );
+  window.BPChart.drawDonut("statusChart",
+    ["Open","In Progress","Resolved","Closed"],
+    {{ [open_tickets, in_progress, resolved, closed] | tojson }},
+    ["#f97316","#1a3caa","#16a34a","#94a3b8"]
+  );
+});
+</script>
+<style>
+@media (max-width:900px) { .charts-row, .lower-row { grid-template-columns: 1fr !important; } }
+</style>
+{% endblock %}

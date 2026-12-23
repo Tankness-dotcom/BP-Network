@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} – BP Network{% endblock %}
+{% block content %}
+<section class="section" style="text-align:center;">
+  <div class="container" style="max-width:520px;">
+    <div style="font-size:4rem;margin-bottom:1rem;">{{ '🔒' if code == 403 else '🔍' if code == 404 else '⚠️' }}</div>
+    <h1 style="font-size:3rem;color:var(--teal);">{{ code }}</h1>
+    <p style="font-size:1.1rem;color:var(--muted);margin:1rem 0 2rem;">{{ message }}</p>
+    <a href="{{ url_for('public.index') }}" class="btn btn-teal">← Go Back Home</a>
+  </div>
+</section>
+{% endblock %}

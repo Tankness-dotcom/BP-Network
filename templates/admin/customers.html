@@ -1,0 +1,82 @@
+{% extends "admin/base.html" %}
+{% block title %}Customers{% endblock %}
+{% block topbar_title %}Customers{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Customers</h2>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+    {% if current_user.role in ('admin', 'super_admin') %}
+    <a href="{{ url_for('admin.customer_add') }}" class="btn btn-primary btn-sm">+ Add Customer</a>
+    <a href="{{ url_for('admin.customers_export') }}" class="btn btn-ghost btn-sm">⬇ Export CSV</a>
+    {% endif %}
+  </div>
+</div>
+
+<form method="GET" class="filter-bar" aria-label="Search customers">
+  <input type="text" name="q" class="form-control" placeholder="Search name, email, phone, address…" value="{{ q }}">
+  <button type="submit" class="btn btn-teal btn-sm">Search</button>
+  {% if q %}<a href="{{ url_for('admin.customers') }}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
+</form>
+
+{% if customers %}
+<div class="table-wrap">
+  <table aria-label="Customers list">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Plan</th><th>Joined</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><strong>{{ c.name }}</strong></td>
+        <td style="font-size:.85rem;color:var(--muted);">{{ c.email }}</td>
+        <td style="font-size:.85rem;">{{ c.phone or '—' }}</td>
+        <td style="font-size:.85rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.address or '—' }}</td>
+        <td>{% if c.plan %}<span class="badge badge-active">{{ c.plan.name }}</span>{% else %}—{% endif %}</td>
+        <td style="font-size:.8rem;color:var(--muted);">{{ c.created_at.strftime('%d %b %Y') }}</td>
+        <td style="white-space:nowrap;">
+          <a href="{{ url_for('admin.customer_detail', cid=c.id) }}" class="btn btn-xs btn-teal">View</a>
+          {% if current_user.role in ('admin','super_admin') %}
+          <a href="{{ url_for('admin.customer_edit', cid=c.id) }}" class="btn btn-xs btn-ghost" style="margin-left:.25rem;">Edit</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{# Pagination bar #}
+{% if pagination.pages > 1 %}
+<div class="pagination-bar" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;align-items:center;">
+  {% if pagination.has_prev %}
+  <a href="{{ url_for('admin.customers', page=pagination.prev_num, q=q) }}"
+     class="btn btn-xs btn-ghost">← Prev</a>
+  {% endif %}
+  {% for p in pagination.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    {% if p %}
+    <a href="{{ url_for('admin.customers', page=p, q=q) }}"
+       class="btn btn-xs {% if p == pagination.page %}btn-teal{% else %}btn-ghost{% endif %}">{{ p }}</a>
+    {% else %}
+    <span style="color:var(--muted);padding:0 .3rem;">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}
+  <a href="{{ url_for('admin.customers', page=pagination.next_num, q=q) }}"
+     class="btn btn-xs btn-ghost">Next →</a>
+  {% endif %}
+  <span class="text-muted" style="margin-left:.5rem;font-size:.82rem;">
+    Page {{ pagination.page }} of {{ pagination.pages }}
+  </span>
+</div>
+{% endif %}
+
+{% else %}
+<div class="card">
+  <div class="card-body empty-state">
+    <div class="icon">👥</div>
+    <p>No customers found.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

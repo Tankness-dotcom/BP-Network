@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit User' if user else 'Add User' }}{% endblock %}
+{% block topbar_title %}{{ 'Edit User' if user else 'Add User' }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>
+    <a href="{{ url_for('admin.users') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Users</a>
+    {{ 'Edit ' + user.name if user else 'Add Staff User' }}
+  </h2>
+</div>
+
+<div style="max-width:520px;">
+  <div class="form-wrap">
+    <form method="POST" aria-label="{{ 'Edit user' if user else 'Add user' }} form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="name">Full Name <span style="color:var(--red)">*</span></label>
+        <input type="text" id="name" name="name" class="form-control"
+               value="{{ user.name if user else form.get('name','') }}" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address <span style="color:var(--red)">*</span></label>
+        <input type="email" id="email" name="email" class="form-control"
+               value="{{ user.email if user else form.get('email','') }}"
+               {% if user %}readonly{% else %}required{% endif %}>
+        {% if user %}<small style="color:var(--muted);font-size:.78rem;">Email cannot be changed.</small>{% endif %}
+      </div>
+      <div class="form-group">
+        <label for="role">Role <span style="color:var(--red)">*</span></label>
+        <select id="role" name="role" class="form-control">
+          <option value="staff"       {% if (user.role if user else '') == 'staff' %}selected{% endif %}>Staff</option>
+          <option value="admin"       {% if (user.role if user else '') == 'admin' %}selected{% endif %}>Admin</option>
+          <option value="super_admin" {% if (user.role if user else '') == 'super_admin' %}selected{% endif %}>Super Admin</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="password">Password {% if not user %}<span style="color:var(--red)">*</span>{% else %}<small style="font-weight:400;color:var(--muted);">(leave blank to keep current)</small>{% endif %}</label>
+        <input type="password" id="password" name="password" class="form-control"
+               {% if not user %}required{% endif %} autocomplete="new-password"
+               placeholder="{% if user %}Leave blank to keep unchanged{% else %}At least 8 characters{% endif %}">
+      </div>
+      {% if user %}
+      <div class="form-group">
+        <label for="active">Status</label>
+        <select id="active" name="active" class="form-control">
+          <option value="1" {% if user.active %}selected{% endif %}>Active</option>
+          <option value="0" {% if not user.active %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+      {% endif %}
+      <div style="display:flex;gap:.75rem;">
+        <button type="submit" class="btn btn-primary">{{ 'Save Changes' if user else 'Create User' }}</button>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

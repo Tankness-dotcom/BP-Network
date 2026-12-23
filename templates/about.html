@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}About Us – BP Network ICT Corporation{% endblock %}
+{% block meta_desc %}Learn about BP Network ICT Corporation, established 2024, delivering fast and reliable internet services.{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 1.25rem 3.5rem;" aria-labelledby="about-hero">
+  <div class="container">
+    <h1 id="about-hero">About BP Network ICT Corporation</h1>
+    <p>Connecting communities with fast, reliable internet since 2024.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2>Our Story</h2>
+        <p style="color:var(--muted);margin-top:.75rem;line-height:1.8;">BP Network ICT Corporation was founded in 2024 with a clear mission: to close the digital divide and bring reliable, affordable internet connectivity to every home and business in Bongabon, Palayan City, and the surrounding areas of Nueva Ecija. Starting with a small team of passionate engineers and technology enthusiasts, we have grown rapidly by putting our customers first and investing in infrastructure that lasts.</p>
+        <p style="color:var(--muted);margin-top:1rem;line-height:1.8;">Today we operate a modern high-speed network delivering speeds from 200 Mbps all the way to 500 Mbps, with round-the-clock monitoring and a local support team that is always ready to help.</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="BP Network ICT Corporation logo" style="width:260px;border-radius:50%;box-shadow:var(--shadow);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Values</h2>
+      <p>Everything we do is guided by these core principles.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Customer First</h3>
+        <p>Every decision we make starts with the question: how does this make our customers' lives better?</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Community Growth</h3>
+        <p>We believe internet access is a right, not a privilege. We work to reach underserved communities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Reliability &amp; Trust</h3>
+        <p>We promise what we deliver and deliver what we promise — every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Innovation</h3>
+        <p>We continuously upgrade our network and services to stay ahead of ever-growing digital demands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Ready to get connected?</h2>
+    <p>Reach out to our team today and we will get you online as quickly as possible.</p>
+    <a href="{{ url_for('public.support') }}" class="btn btn-primary">Contact Us</a>
+  </div>
+</section>
+{% endblock %}

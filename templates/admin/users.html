@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Staff Users{% endblock %}
+{% block topbar_title %}Staff Users{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Staff Users</h2>
+  <a href="{{ url_for('admin.user_add') }}" class="btn btn-primary btn-sm">+ Add User</a>
+</div>
+
+<div class="table-wrap">
+  <table aria-label="Staff users list">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:.6rem;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--gradient);color:var(--white);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              {{ u.name[0] | upper }}
+            </div>
+            <strong>{{ u.name }}</strong>
+          </div>
+        </td>
+        <td style="font-size:.85rem;color:var(--muted);">{{ u.email }}</td>
+        <td><span class="badge badge-{{ u.role }}">{{ u.role | replace('_',' ') | title }}</span></td>
+        <td>
+          {% if u.active %}<span class="badge badge-active">Active</span>
+          {% else %}<span class="badge badge-inactive">Inactive</span>{% endif %}
+        </td>
+        <td style="font-size:.8rem;color:var(--muted);">{{ u.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if u.id != current_user.id %}
+          <a href="{{ url_for('admin.user_edit', uid=u.id) }}" class="btn btn-xs btn-ghost">Edit</a>
+          {% else %}
+          <a href="{{ url_for('admin.user_edit', uid=u.id) }}" class="btn btn-xs btn-ghost">Edit (You)</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

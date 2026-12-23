@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Track Your Request – BP Network{% endblock %}
+{% block meta_desc %}Check the status of your support ticket or service request with BP Network ICT Corporation.{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding:4rem 1.25rem 3.5rem;" aria-labelledby="track-hero">
+  <div class="container">
+    <h1 id="track-hero">Track Your Request</h1>
+    <p>Enter your ticket reference number and email to check the current status.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container" style="max-width:680px;">
+    <div class="form-wrap">
+      <h2 style="margin-bottom:1.25rem;">Find Your Ticket</h2>
+      <form method="GET" aria-label="Ticket search form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ref">Reference Number</label>
+            <input type="text" id="ref" name="ref" class="form-control"
+                   value="{{ ref }}" placeholder="BP-XXXXXXXX" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control"
+                   value="{{ email }}" placeholder="you@example.com">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-teal">Search →</button>
+      </form>
+    </div>
+
+    {% if ticket %}
+    <div class="ticket-info-box mt-4" aria-label="Ticket details">
+      <div class="ticket-info-header">
+        <h3>{{ ticket.subject }}</h3>
+        <span class="badge badge-{{ ticket.status | replace(' ', '-') }}">{{ ticket.status | title }}</span>
+      </div>
+      <div class="ticket-info-body">
+
+        <!-- progress steps -->
+        {% set steps = [
+          ("open",        "✉️",  "Received"),
+          ("in progress", "🔄",  "In Progress"),
+          ("resolved",    "✅",  "Resolved"),
+          ("closed",      "🔒",  "Closed"),
+        ] %}
+        {% set status_order = ["open","in progress","resolved","closed"] %}
+        <div class="progress-steps" aria-label="Ticket progress">
+          {% for s_key, s_icon, s_label in steps %}
+            {% set cur_idx  = status_order.index(ticket.status) if ticket.status in status_order else 0 %}
+            {% set step_idx = status_order.index(s_key) %}
+            <div class="step {% if step_idx < cur_idx %}done{% elif step_idx == cur_idx %}current{% endif %}" aria-label="{{ s_label }}">
+              <div class="step-dot">{{ s_icon }}</div>
+              <div class="step-label">{{ s_label }}</div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <hr class="divider">
+
+        <div class="info-row"><span class="label">Reference</span><strong>{{ ticket.ref }}</strong></div>
+        <div class="info-row"><span class="label">Type</span><span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span></div>
+        <div class="info-row"><span class="label">Name</span>{{ ticket.name }}</div>
+        <div class="info-row"><span class="label">Submitted</span><time>{{ ticket.created_at.strftime('%d %B %Y at %H:%M') }}</time></div>
+        {% if ticket.address %}
+        <div class="info-row"><span class="label">Address</span>{{ ticket.address }}</div>
+        {% endif %}
+
+        <hr class="divider">
+
+        <h4 style="margin-bottom:.75rem;">Your Message</h4>
+        <div style="background:var(--bg);padding:1rem;border-radius:var(--radius);font-size:.93rem;color:var(--text);line-height:1.7;">
+          {{ ticket.message }}
+        </div>
+
+        {% set replies = ticket.replies.order_by(none).all() %}
+        {% if replies %}
+        <hr class="divider">
+        <h4 style="margin-bottom:.75rem;">Replies from BP Network</h4>
+        <div class="thread">
+          {% for reply in replies %}
+          <div class="thread-msg staff">
+            <div class="thread-meta">
+              <strong>{{ reply.author_name }}</strong>
+              <time>{{ reply.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+            </div>
+            <p style="font-size:.93rem;color:var(--text);line-height:1.7;">{{ reply.body }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% set atts = ticket.attachments.order_by(none).all() %}
+        {% if atts %}
+        <hr class="divider">
+        <h4 style="margin-bottom:.75rem;">Attachments</h4>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.4rem;">
+          {% for att in atts %}
+          <li>
+            <a href="{{ url_for('public.ticket_attachment', aid=att.id, ref=ticket.ref, email=ticket.email) }}"
+               class="btn btn-xs btn-ghost" style="text-decoration:none;">
+              📎 {{ att.original_name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+      </div>
+    </div>
+    {% elif searched %}
+    <div class="card mt-4">
+      <div class="card-body empty-state">
+        <div class="icon">🔍</div>
+        <p>No ticket found with that reference and email combination.</p>
+        <a href="{{ url_for('public.support') }}" class="btn btn-teal mt-2">Submit a New Request</a>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

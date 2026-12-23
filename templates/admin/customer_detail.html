@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ customer.name }}{% endblock %}
+{% block topbar_title %}Customer Profile{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>
+    <a href="{{ url_for('admin.customers') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Customers</a>
+    {{ customer.name }}
+  </h2>
+  {% if current_user.role in ('admin','super_admin') %}
+  <a href="{{ url_for('admin.customer_edit', cid=customer.id) }}" class="btn btn-ghost btn-sm">Edit Profile</a>
+  {% endif %}
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;">
+
+  <!-- profile card -->
+  <div class="card">
+    <div class="card-header"><h3>Contact Details</h3></div>
+    <div class="card-body">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--gradient);color:var(--white);font-size:1.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;">
+          {{ customer.name[0] | upper }}
+        </div>
+        <strong style="font-size:1.1rem;">{{ customer.name }}</strong>
+        {% if customer.plan %}
+        <div style="margin-top:.4rem;"><span class="badge badge-active">{{ customer.plan.name }}</span></div>
+        {% endif %}
+      </div>
+      <div class="info-row"><span class="label">Email</span><a href="mailto:{{ customer.email }}" style="font-size:.88rem;">{{ customer.email }}</a></div>
+      <div class="info-row"><span class="label">Phone</span>{{ customer.phone or '—' }}</div>
+      <div class="info-row"><span class="label">Address</span>{{ customer.address or '—' }}</div>
+      <div class="info-row"><span class="label">Joined</span><time>{{ customer.created_at.strftime('%d %b %Y') }}</time></div>
+      {% if customer.notes %}
+      <hr class="divider">
+      <div><strong style="font-size:.82rem;color:var(--muted);text-transform:uppercase;">Notes</strong></div>
+      <p style="font-size:.88rem;color:var(--text);margin-top:.5rem;line-height:1.65;">{{ customer.notes }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- tickets -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Support Tickets ({{ tickets | length }})</h3>
+      <a href="{{ url_for('admin.tickets') }}?q={{ customer.email }}" class="btn btn-xs btn-outline" style="border-color:rgba(255,255,255,.4);font-size:.75rem;">View in Tickets</a>
+    </div>
+    {% if tickets %}
+    <div class="card-body" style="padding:0;">
+      <table aria-label="Customer tickets">
+        <thead>
+          <tr><th>Ref</th><th>Subject</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+          <tr>
+            <td><strong style="color:var(--teal);">{{ t.ref }}</strong></td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.subject }}</td>
+            <td><span class="badge badge-{{ t.category }}">{{ t.category | title }}</span></td>
+            <td><span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span></td>
+            <td style="font-size:.8rem;color:var(--muted);">{{ t.created_at.strftime('%d %b %Y') }}</td>
+            <td><a href="{{ url_for('admin.ticket_detail', tid=t.id) }}" class="btn btn-xs btn-teal">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="card-body empty-state" style="padding:2rem;">
+      <p>No tickets from this customer yet.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

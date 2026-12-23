@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+{% block title %}Chat Sessions{% endblock %}
+{% block topbar_title %}Chat Sessions{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>BP Chatbot Sessions</h2>
+  <span class="text-muted">{{ pagination.total }} session{{ 's' if pagination.total != 1 }}</span>
+</div>
+
+{% if sessions %}
+<div class="table-wrap">
+  <table aria-label="Chat sessions list">
+    <thead>
+      <tr>
+        <th>Session</th>
+        <th>Visitor</th>
+        <th>Email</th>
+        <th>Messages</th>
+        <th>Last Seen</th>
+        <th>Started</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sessions %}
+      <tr>
+        <td>
+          <code style="font-size:.78rem;color:var(--muted);">{{ s.session_id[:12] }}…</code>
+        </td>
+        <td>
+          <strong>{{ s.visitor_name or '— Anonymous —' }}</strong>
+        </td>
+        <td style="font-size:.85rem;color:var(--muted);">
+          {{ s.visitor_email or '—' }}
+        </td>
+        <td>
+          <span style="font-weight:700;color:var(--teal);">{{ s.message_count }}</span>
+        </td>
+        <td style="font-size:.8rem;color:var(--muted);white-space:nowrap;">
+          {{ s.last_seen.strftime('%d %b %Y, %H:%M') }}
+        </td>
+        <td style="font-size:.8rem;color:var(--muted);white-space:nowrap;">
+          {{ s.started_at.strftime('%d %b %Y') }}
+        </td>
+        <td>
+          <a href="{{ url_for('admin.chat_detail', sid=s.id) }}"
+             class="btn btn-xs btn-teal">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{# Pagination bar #}
+{% if pagination.pages > 1 %}
+<div class="pagination-bar" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;align-items:center;">
+  {% if pagination.has_prev %}
+  <a href="{{ url_for('admin.chats', page=pagination.prev_num) }}"
+     class="btn btn-xs btn-ghost">← Prev</a>
+  {% endif %}
+  {% for p in pagination.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    {% if p %}
+    <a href="{{ url_for('admin.chats', page=p) }}"
+       class="btn btn-xs {% if p == pagination.page %}btn-teal{% else %}btn-ghost{% endif %}">{{ p }}</a>
+    {% else %}
+    <span style="color:var(--muted);padding:0 .3rem;">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}
+  <a href="{{ url_for('admin.chats', page=pagination.next_num) }}"
+     class="btn btn-xs btn-ghost">Next →</a>
+  {% endif %}
+  <span class="text-muted" style="margin-left:.5rem;font-size:.82rem;">
+    Page {{ pagination.page }} of {{ pagination.pages }}
+  </span>
+</div>
+{% endif %}
+
+{% else %}
+<div class="card">
+  <div class="card-body empty-state">
+    <div class="icon">💬</div>
+    <p>No chat sessions yet. They will appear here once customers start chatting.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

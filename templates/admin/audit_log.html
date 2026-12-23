@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+{% block title %}Audit Log{% endblock %}
+{% block topbar_title %}Audit Log{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Audit Log</h2>
+  <span class="text-muted">{{ pagination.total }} entr{{ 'y' if pagination.total == 1 else 'ies' }}</span>
+</div>
+
+{% if logs %}
+<div class="table-wrap">
+  <table aria-label="Audit log">
+    <thead>
+      <tr>
+        <th>When</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Target</th>
+        <th>Detail</th>
+        <th>IP</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in logs %}
+      <tr>
+        <td style="white-space:nowrap;font-size:.82rem;color:var(--muted);">
+          {{ entry.created_at.strftime('%d %b %Y %H:%M') }}
+        </td>
+        <td style="font-size:.88rem;">{{ entry.user_name or '—' }}</td>
+        <td><span class="badge badge-info" style="text-transform:none;font-size:.75rem;">{{ entry.action }}</span></td>
+        <td style="font-size:.85rem;">
+          {% if entry.target_type %}{{ entry.target_type }}{% if entry.target_id %} #{{ entry.target_id }}{% endif %}{% else %}—{% endif %}
+        </td>
+        <td style="font-size:.85rem;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ entry.detail }}">
+          {{ entry.detail or '—' }}
+        </td>
+        <td style="font-size:.8rem;color:var(--muted);">{{ entry.ip or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if pagination.pages > 1 %}
+<div class="pagination-bar" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;align-items:center;">
+  {% if pagination.has_prev %}
+  <a href="{{ url_for('admin.audit_log', page=pagination.prev_num) }}" class="btn btn-xs btn-ghost">← Prev</a>
+  {% endif %}
+  {% for p in pagination.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    {% if p %}
+    <a href="{{ url_for('admin.audit_log', page=p) }}"
+       class="btn btn-xs {% if p == pagination.page %}btn-teal{% else %}btn-ghost{% endif %}">{{ p }}</a>
+    {% else %}
+    <span style="color:var(--muted);padding:0 .3rem;">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}
+  <a href="{{ url_for('admin.audit_log', page=pagination.next_num) }}" class="btn btn-xs btn-ghost">Next →</a>
+  {% endif %}
+  <span class="text-muted" style="margin-left:.5rem;font-size:.82rem;">
+    Page {{ pagination.page }} of {{ pagination.pages }}
+  </span>
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state card">
+  <div class="card-body">
+    <div class="icon">📋</div>
+    <p>No audit log entries yet.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

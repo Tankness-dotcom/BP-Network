@@ -1,0 +1,5 @@
+instance/
+.agents/
+__pycache__/
+*.pyc
+.env

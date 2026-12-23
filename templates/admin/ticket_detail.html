@@ -1,0 +1,162 @@
+{% extends "admin/base.html" %}
+{% block title %}Ticket {{ ticket.ref }}{% endblock %}
+{% block topbar_title %}Ticket {{ ticket.ref }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>
+    <a href="{{ url_for('admin.tickets') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Tickets</a>
+    {{ ticket.subject }}
+  </h2>
+  <div style="display:flex;gap:.5rem;align-items:center;">
+    <span class="badge badge-{{ ticket.status | replace(' ','-') }}" style="font-size:.85rem;">{{ ticket.status | title }}</span>
+    <button onclick="window.print()" class="btn btn-xs btn-ghost no-print" title="Print ticket">🖨 Print</button>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start;">
+
+  <!-- LEFT: thread -->
+  <div>
+    <!-- original message -->
+    <div class="thread-msg" style="margin-bottom:1rem;">
+      <div class="thread-meta">
+        <strong>{{ ticket.name }}</strong>
+        <span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span>
+        <time>{{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+      </div>
+      <p style="color:var(--text);line-height:1.75;">{{ ticket.message }}</p>
+    </div>
+
+    <!-- replies -->
+    {% if replies %}
+    <div class="thread">
+      {% for r in replies %}
+      <div class="thread-msg staff">
+        <div class="thread-meta">
+          <strong>{{ r.author_name }}</strong>
+          <span style="font-size:.78rem;background:rgba(249,115,22,.1);color:var(--orange);padding:.1rem .5rem;border-radius:2rem;">Staff Reply</span>
+          <time>{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+        </div>
+        <p style="color:var(--text);line-height:1.75;">{{ r.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- reply form -->
+    <div class="form-wrap mt-3 no-print">
+      <h4 style="margin-bottom:.75rem;">Add Reply</h4>
+
+      <!-- Rich text toolbar -->
+      <div class="rich-toolbar" id="richToolbar" style="display:flex;gap:.4rem;margin-bottom:.4rem;">
+        <button type="button" class="btn btn-xs btn-ghost" onclick="BPRich.wrap('replyBody','**','**')" title="Bold"><strong>B</strong></button>
+        <button type="button" class="btn btn-xs btn-ghost" onclick="BPRich.wrap('replyBody','_','_')" title="Italic"><em>I</em></button>
+        <button type="button" class="btn btn-xs btn-ghost" onclick="BPRich.bullet('replyBody')" title="Bullet">• List</button>
+      </div>
+
+      <form method="POST" aria-label="Add reply form" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf"   value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="reply">
+        <div class="form-group">
+          <label for="replyBody">Your Reply</label>
+          <textarea id="replyBody" name="body" class="form-control" rows="5"
+                    placeholder="Type your response here…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="replyAttach">Attachments <span style="font-size:.8rem;color:var(--muted);">(optional — max 3, 5 MB each; jpg/png/gif/pdf)</span></label>
+          <input type="file" id="replyAttach" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.pdf" class="form-control" style="padding:.45rem;">
+        </div>
+        <button type="submit" class="btn btn-primary">Send Reply</button>
+      </form>
+    </div>
+
+    <!-- attachments list -->
+    {% if attachments %}
+    <div class="mt-3">
+      <h4 style="margin-bottom:.5rem;">Attachments</h4>
+      <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.4rem;">
+        {% for att in attachments %}
+        <li>
+          <a href="{{ url_for('admin.ticket_attachment_staff', aid=att.id) }}"
+             class="btn btn-xs btn-ghost" style="text-decoration:none;">
+            📎 {{ att.original_name }}
+          </a>
+          <span style="font-size:.78rem;color:var(--muted);margin-left:.4rem;">{{ att.uploaded_at.strftime('%d %b %Y') }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- RIGHT: ticket info + actions -->
+  <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+    <!-- ticket meta -->
+    <div class="card">
+      <div class="card-header"><h3>Ticket Details</h3></div>
+      <div class="card-body">
+        <div class="info-row"><span class="label">Ref</span><strong>{{ ticket.ref }}</strong></div>
+        <div class="info-row"><span class="label">From</span>{{ ticket.name }}</div>
+        <div class="info-row"><span class="label">Email</span><a href="mailto:{{ ticket.email }}" style="font-size:.88rem;">{{ ticket.email }}</a></div>
+        {% if ticket.phone %}<div class="info-row"><span class="label">Phone</span>{{ ticket.phone }}</div>{% endif %}
+        {% if ticket.address %}<div class="info-row"><span class="label">Address</span>{{ ticket.address }}</div>{% endif %}
+        <div class="info-row"><span class="label">Type</span><span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span></div>
+        <div class="info-row"><span class="label">Created</span><time style="font-size:.85rem;">{{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}</time></div>
+        {% if ticket.assignee %}
+        <div class="info-row"><span class="label">Assigned</span><strong>{{ ticket.assignee.name }}</strong></div>
+        {% endif %}
+        {% if ticket.customer_id %}
+        <div class="info-row">
+          <span class="label">Customer</span>
+          <a href="{{ url_for('admin.customer_detail', cid=ticket.customer_id) }}" class="btn btn-xs btn-ghost">View Profile</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- change status -->
+    <div class="card no-print">
+      <div class="card-header"><h3>Update Status</h3></div>
+      <div class="card-body">
+        <form method="POST" aria-label="Update ticket status">
+          <input type="hidden" name="_csrf"   value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="status">
+          <div class="form-group">
+            <label for="statusSelect">Set Status</label>
+            <select id="statusSelect" name="status" class="form-control">
+              {% for s in statuses %}
+              <option value="{{ s }}" {% if s == ticket.status %}selected{% endif %}>{{ s | title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm w-full" style="justify-content:center;">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- assign ticket -->
+    <div class="card no-print">
+      <div class="card-header"><h3>Assign Ticket</h3></div>
+      <div class="card-body">
+        <form method="POST" aria-label="Assign ticket">
+          <input type="hidden" name="_csrf"  value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="assign">
+          <div class="form-group">
+            <label for="assignSelect">Assign To</label>
+            <select id="assignSelect" name="assigned_to" class="form-control">
+              <option value="">— Unassigned —</option>
+              {% for u in all_users %}
+              <option value="{{ u.id }}" {% if ticket.assigned_to == u.id %}selected{% endif %}>{{ u.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm w-full" style="justify-content:center;">Assign</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

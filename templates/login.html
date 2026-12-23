@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Login – BP Network ICT Corporation</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.jpg') }}" type="image/jpeg">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-mid) 100%); }
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .login-card {
+      background: var(--white); border-radius: 1rem; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      width: 100%; max-width: 420px; padding: 2.5rem 2rem;
+    }
+    .login-logo { text-align: center; margin-bottom: 1.75rem; }
+    .login-logo img { width: 90px; height: 90px; border-radius: 50%; margin: 0 auto .75rem; border: 3px solid var(--teal); }
+    .login-logo h1 { font-size: 1.3rem; color: var(--teal-dark); margin-bottom: .2rem; }
+    .login-logo p  { font-size: .82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="BP Network logo">
+      <h1>BP Network ICT</h1>
+      <p>Staff & Admin Portal</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{ 'success' if cat == 'success' else 'error' if cat == 'error' else 'info' }}" role="alert" style="margin-bottom:1rem;">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" novalidate aria-label="Login form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control"
+               required autocomplete="email" placeholder="staff@bpnetwork.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control"
+               required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-teal w-full" style="margin-top:.5rem;justify-content:center;">
+        Sign In →
+      </button>
+    </form>
+
+    <p class="text-center mt-3" style="font-size:.8rem;color:var(--muted);">
+      <a href="{{ url_for('public.index') }}" style="color:var(--muted);">← Back to Website</a>
+    </p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

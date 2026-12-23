@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin{% endblock %} – BP Network ICT</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.jpg') }}" type="image/jpeg">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sidebar-logo">
+      <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="BP Network logo" width="42" height="42">
+      <span>BP Network</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="{{ url_for('admin.tickets') }}" class="{% if 'ticket' in request.endpoint %}active{% endif %}">
+        <span class="icon">🎫</span> Tickets
+        <span id="new-ticket-badge" class="new-ticket-badge" style="display:none;"></span>
+      </a>
+      <a href="{{ url_for('admin.customers') }}" class="{% if 'customer' in request.endpoint %}active{% endif %}">
+        <span class="icon">👥</span> Customers
+      </a>
+
+      <div class="sidebar-section">Settings</div>
+      <a href="{{ url_for('admin.plans') }}" class="{% if 'plan' in request.endpoint %}active{% endif %}">
+        <span class="icon">📶</span> Plans
+      </a>
+      {% if current_user.role == 'super_admin' %}
+      <a href="{{ url_for('admin.users') }}" class="{% if 'user' in request.endpoint %}active{% endif %}">
+        <span class="icon">🔑</span> Staff Users
+      </a>
+      {% endif %}
+
+      <div class="sidebar-section">Site</div>
+      <a href="{{ url_for('admin.chats') }}" class="{% if 'chat' in request.endpoint %}active{% endif %}">
+        <span class="icon">💬</span> Chat Sessions
+      </a>
+      <a href="{{ url_for('admin.audit_log') }}" class="{% if request.endpoint == 'admin.audit_log' %}active{% endif %}">
+        <span class="icon">📋</span> Audit Log
+      </a>
+      <a href="{{ url_for('public.index') }}" target="_blank">
+        <span class="icon">🌐</span> View Website
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="{{ url_for('auth.logout') }}">
+        <span>🚪</span> Log Out
+      </a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN AREA -->
+  <div class="admin-main">
+    <!-- topbar -->
+    <header class="admin-topbar" role="banner">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6"  x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <span class="topbar-title">{% block topbar_title %}Admin{% endblock %}</span>
+      </div>
+      <div class="topbar-user">
+        <div class="user-avatar" aria-hidden="true">{{ current_user.name[0] | upper }}</div>
+        <span class="topbar-name">{{ current_user.name }}</span>
+        <span class="badge badge-{{ current_user.role }}">{{ current_user.role | replace('_',' ') | title }}</span>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-xs btn-danger" style="margin-left:.75rem;" title="Log out">
+          🚪 Log Out
+        </a>
+      </div>
+      <!-- theme toggle pinned to far right -->
+      <button id="themeToggle" class="sky-toggle nav-theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="sky-track">
+          <span class="sky-scene sky-day">
+            <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+            <span class="cloud c1"></span><span class="cloud c2"></span>
+          </span>
+          <span class="sky-knob">
+            <span class="sun-rays"></span>
+          </span>
+        </span>
+      </button>
+    </header>
+
+    <!-- flash → toasts -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div id="flash-data" data-flashes="{{ messages | tojson | e }}" style="display:none;"></div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- page content -->
+    <main class="admin-content" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+<!-- Toast container -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

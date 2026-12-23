@@ -1,0 +1,104 @@
+{% extends "admin/base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block topbar_title %}Tickets{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Support Tickets</h2>
+  <span class="text-muted">{{ pagination.total }} result{{ 's' if pagination.total != 1 }}</span>
+</div>
+
+<form method="GET" class="filter-bar" aria-label="Filter tickets">
+  <input type="text" name="q" class="form-control" placeholder="Search name, email, ref, subject…" value="{{ q }}">
+  <select name="status" class="form-control" onchange="this.form.submit()">
+    <option value="">All Statuses</option>
+    {% for s in statuses %}<option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s | title }}</option>{% endfor %}
+  </select>
+  <select name="category" class="form-control" onchange="this.form.submit()">
+    <option value="">All Categories</option>
+    {% for c in categories %}<option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c | title }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn btn-teal btn-sm">Search</button>
+  {% if q or status or category %}
+  <a href="{{ url_for('admin.tickets') }}" class="btn btn-ghost btn-sm">Clear</a>
+  {% endif %}
+</form>
+
+<!-- Bulk action bar (shown via JS when rows are checked) -->
+<div id="bulk-bar" class="bulk-bar" style="display:none;">
+  <span id="bulk-count" class="bulk-count">0 selected</span>
+  <form id="bulk-form" method="POST" action="{{ url_for('admin.tickets_bulk') }}" style="display:flex;align-items:center;gap:.6rem;">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <!-- ticket ids injected by JS -->
+    <select name="bulk_status" class="form-control" style="max-width:180px;">
+      <option value="">— Set Status —</option>
+      {% for s in statuses %}<option value="{{ s }}">{{ s | title }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn btn-teal btn-sm">Apply</button>
+  </form>
+</div>
+
+{% if tickets %}
+<div class="table-wrap">
+  <table aria-label="Tickets list">
+    <thead>
+      <tr>
+        <th style="width:36px;"><input type="checkbox" id="selectAll" title="Select all"></th>
+        <th>Ref</th><th>Name</th><th>Email</th><th>Subject</th>
+        <th>Category</th><th>Status</th><th>Assigned</th><th>Date</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr>
+        <td><input type="checkbox" class="ticket-cb" value="{{ t.id }}" aria-label="Select ticket {{ t.ref }}"></td>
+        <td><strong style="color:var(--teal);">{{ t.ref }}</strong></td>
+        <td>{{ t.name }}</td>
+        <td style="font-size:.85rem;color:var(--muted);">{{ t.email }}</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.subject }}</td>
+        <td><span class="badge badge-{{ t.category }}">{{ t.category | title }}</span></td>
+        <td><span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span></td>
+        <td style="font-size:.82rem;color:var(--muted);">{{ t.assignee.name if t.assignee else '—' }}</td>
+        <td style="font-size:.8rem;color:var(--muted);white-space:nowrap;">{{ t.created_at.strftime('%d %b %Y') }}</td>
+        <td><a href="{{ url_for('admin.ticket_detail', tid=t.id) }}" class="btn btn-xs btn-teal">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{# Pagination bar #}
+{% if pagination.pages > 1 %}
+<div class="pagination-bar" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;align-items:center;">
+  {% if pagination.has_prev %}
+  <a href="{{ url_for('admin.tickets', page=pagination.prev_num, q=q, status=status, category=category) }}"
+     class="btn btn-xs btn-ghost">← Prev</a>
+  {% endif %}
+  {% for p in pagination.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    {% if p %}
+    <a href="{{ url_for('admin.tickets', page=p, q=q, status=status, category=category) }}"
+       class="btn btn-xs {% if p == pagination.page %}btn-teal{% else %}btn-ghost{% endif %}">{{ p }}</a>
+    {% else %}
+    <span style="color:var(--muted);padding:0 .3rem;">…</span>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}
+  <a href="{{ url_for('admin.tickets', page=pagination.next_num, q=q, status=status, category=category) }}"
+     class="btn btn-xs btn-ghost">Next →</a>
+  {% endif %}
+  <span class="text-muted" style="margin-left:.5rem;font-size:.82rem;">
+    Page {{ pagination.page }} of {{ pagination.pages }}
+  </span>
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state card">
+  <div class="card-body">
+    <div class="icon">🎫</div>
+    <p>No tickets match your filters.</p>
+    <a href="{{ url_for('admin.tickets') }}" class="btn btn-ghost mt-2">Clear Filters</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

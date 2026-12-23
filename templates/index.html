@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}BP Network ICT Corporation – Boosted Speed Internet{% endblock %}
+{% block meta_desc %}BP Network ICT Corporation, Bongabon-Palayan City Branch — high-speed internet plans from ₱999/month.{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wifi-pulse"></div>
+  <div class="container">
+    <img src="{{ url_for('static', filename='img/logo.jpg') }}"
+         alt="BP Network ICT Corporation logo" class="hero-logo">
+    <h1 id="hero-heading">Boosted Speed Internet</h1>
+    <p>BP Network ICT Corporation delivers blazing-fast broadband to homes and businesses in Bongabon, Palayan City and surrounding areas.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('public.plans') }}" class="btn btn-primary">View Our Plans</a>
+      <a href="{{ url_for('public.support') }}" class="btn btn-outline">Contact Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN SPEED BADGES -->
+<section style="background:var(--white);padding:2rem 1.25rem;" aria-label="Quick plan overview">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;">
+      {% for plan in plans %}
+      <a href="{{ url_for('public.plans') }}"
+         style="background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:var(--white);border-radius:.75rem;padding:.75rem 1.25rem;text-align:center;text-decoration:none;min-width:110px;transition:transform .2s,box-shadow .2s;"
+         onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(26,74,92,.3)'"
+         onmouseleave="this.style.transform='';this.style.boxShadow=''"
+         aria-label="{{ plan.name }} – {{ plan.speed }} at ₱{{ '%.0f'|format(plan.price) }}/month">
+        <div style="font-size:1.3rem;font-weight:900;line-height:1;">₱{{ "%.0f"|format(plan.price) }}</div>
+        <div style="font-size:.72rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.5px;margin-top:.2rem;">{{ plan.speed }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WHY BP NETWORK -->
+<section class="section" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="features-heading">Why Choose BP Network?</h2>
+      <p>We combine cutting-edge technology with local expertise to keep you connected.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">⚡</div>
+        <h3>Blazing Speeds</h3>
+        <p>Up to 500 Mbps fibre-class connectivity — stream, game and work without interruption.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🛡️</div>
+        <h3>99.9% Uptime</h3>
+        <p>Redundant infrastructure and 24/7 monitoring keep your connection stable around the clock.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🤝</div>
+        <h3>Local Support</h3>
+        <p>A dedicated team of local engineers in Bongabon-Palayan City ready to assist you fast.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">💰</div>
+        <h3>Affordable Plans</h3>
+        <p>From ₱999/month for 200 Mbps up to ₱2,499/month for 500 Mbps — a plan for every need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS PREVIEW STRIP -->
+<section class="section" style="background:var(--white);padding-top:3.5rem;padding-bottom:4.5rem;"
+         aria-labelledby="plans-preview-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="plans-preview-heading">Our Internet Plans</h2>
+      <p>Simple pricing, no hidden fees. All plans include unlimited data and free installation.</p>
+    </div>
+    <div class="plan-grid">
+      {% for plan in plans %}
+      <article class="plan-card {% if loop.index == 3 %}featured{% endif %}"
+               aria-label="{{ plan.name }} plan">
+        {% if loop.index == 3 %}
+          <div style="font-size:.72rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem;">
+            Most Popular
+          </div>
+        {% endif %}
+        <h3>{{ plan.name }}</h3>
+        <div class="plan-speed">{{ plan.speed }}</div>
+        <div class="plan-price">₱{{ "%.0f"|format(plan.price) }}<span>/mo</span></div>
+        <p class="plan-desc">{{ plan.description }}</p>
+        <a href="{{ url_for('public.support') }}?category=inquiry"
+           class="btn btn-teal btn-sm">Get Started</a>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{{ url_for('public.plans') }}" class="btn btn-ghost">See Full Plan Details & Comparison →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="how-heading">Getting Connected Is Easy</h2>
+      <p>Three simple steps to fast internet at your door.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;text-align:center;">
+      {% for icon, title, desc in [
+        ("📋", "Choose a Plan",    "Pick the speed and price that fits your household or business best."),
+        ("📬", "Submit a Request", "Tell us your address and we will check coverage and schedule installation."),
+        ("🔧", "Get Installed",    "Our local technician visits and sets everything up — usually within 3–5 days.")
+      ] %}
+      <div>
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--gradient);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;">{{ icon }}</div>
+        <h3 style="margin-bottom:.5rem;">{{ title }}</h3>
+        <p class="text-muted">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" aria-labelledby="cta-heading">
+  <div class="container">
+    <h2 id="cta-heading">Need Help or Have a Question?</h2>
+    <p>Our support team is ready to assist you with inquiries, repairs, complaints and more.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('public.support') }}" class="btn btn-primary">Open a Support Ticket</a>
+      <a href="{{ url_for('public.track') }}"   class="btn btn-outline">Track an Existing Request</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
