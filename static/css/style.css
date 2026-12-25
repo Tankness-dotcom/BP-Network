@@ -2689,6 +2689,11 @@ footer::after {
     transform: none;
     transition: none;
   }
+  /* hover transforms that must be suppressed for users who prefer reduced motion */
+  .btn-submit:hover,
+  .admin-plan-card:hover {
+    transform: none;
+  }
 }
 
 .stat-icon-wrap {
