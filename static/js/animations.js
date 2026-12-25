@@ -153,6 +153,69 @@
     });
   }
 
+  /* ── 7. Support category buttons ─────────────────────────── */
+  function initSupportCategories() {
+    var select = document.getElementById('categorySelect');
+    if (!select) return;
+    var buttons = document.querySelectorAll('.cat-btn');
+    if (!buttons.length) return;
+
+    function syncActive() {
+      var val = select.value;
+      Array.prototype.forEach.call(buttons, function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === val);
+      });
+    }
+
+    // honor /support?category=… deep links when nothing is selected yet
+    if (!select.value) {
+      var wanted = null;
+      try { wanted = new URLSearchParams(window.location.search).get('category'); } catch (err) { /* noop */ }
+      if (wanted) {
+        Array.prototype.forEach.call(select.options, function (opt) {
+          if (opt.value === wanted) select.value = wanted;
+        });
+      }
+      if (select.value) select.dispatchEvent(new Event('change'));
+    }
+
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener('click', function () {
+        select.value = btn.getAttribute('data-cat');
+        select.dispatchEvent(new Event('change'));
+        syncActive();
+      });
+    });
+    select.addEventListener('change', syncActive);
+    syncActive();
+  }
+
+  /* ── 8. Support form completion progress ────────────────── */
+  function initSupportFormProgress() {
+    var progress = document.querySelector('.form-progress');
+    if (!progress) return;
+    var form = progress.closest ? progress.closest('form') : null;
+    if (!form) return;
+    var fill = progress.querySelector('.form-progress-fill');
+    var label = progress.querySelector('.form-progress-label');
+    var ids = ['name', 'email', 'phone', 'categorySelect', 'subject', 'message'];
+
+    function update() {
+      var count = 0;
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && String(el.value || '').trim()) count++;
+      });
+      var pct = Math.round((count / ids.length) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = pct + '% complete';
+    }
+
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     pageEnter();
     revealInit();
@@ -160,5 +223,7 @@
     navbarInit();
     drawerInit();
     pageExitInit();
+    initSupportCategories();
+    initSupportFormProgress();
   });
 })();

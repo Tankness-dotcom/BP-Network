@@ -3,108 +3,171 @@
 {% block meta_desc %}Submit an inquiry, ask a question, file a complaint or request a repair service with BP Network.{% endblock %}
 
 {% block content %}
-<section class="hero" style="padding:4rem 1.25rem 3.5rem;" aria-labelledby="support-hero">
-  <div class="container">
-    <h1 id="support-hero">How Can We Help?</h1>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero reveal" aria-labelledby="support-hero">
+  <div class="container page-hero-inner">
+    <span class="hero-eyebrow">Support</span>
+    <h1 id="support-hero">How Can We <span class="hero-gradient-text">Help</span>?</h1>
     <p>Fill in the form below and our team will respond as quickly as possible.</p>
   </div>
 </section>
 
+<!-- ── SUPPORT LAYOUT ── -->
 <section class="section-sm">
-  <div class="container" style="max-width:760px;">
+  <div class="container support-layout">
 
-    <!-- quick links -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2rem;">
-      {% for cat, icon, label in [
-        ("inquiry","🔍","Inquiry"),
-        ("question","❓","Question"),
-        ("complaint","⚠️","Complaint"),
-        ("repair","🔧","Repair"),
-        ("message","✉️","Message")
-      ] %}
-      <a href="#support-form" onclick="document.getElementById('categorySelect').value='{{ cat }}';window.BPChart||{}; setTimeout(()=>{const e=document.getElementById('categorySelect');e.dispatchEvent(new Event('change'));},50)"
-         style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;text-align:center;display:block;transition:transform .2s;" 
-         onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform=''">
-        <div style="font-size:1.5rem;margin-bottom:.3rem;">{{ icon }}</div>
-        <span style="font-size:.88rem;font-weight:600;color:var(--teal-dark);">{{ label }}</span>
-      </a>
-      {% endfor %}
+    <!-- info panel -->
+    <aside class="support-info reveal reveal-left" aria-label="Support contact information">
+      <div class="support-icon" aria-hidden="true">
+        <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      </div>
+      <h2>We're here to help</h2>
+      <p class="text-muted" style="margin-top:.5rem;">Reach our local team directly, any of these ways:</p>
+
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span>support@bpnetwork.com</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+63 919 670 5951</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Bongabon-Palayan City Branch</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span>Mon–Sat 8am – 6pm</span>
+      </div>
+
+      <h3>What to expect</h3>
+      <ol>
+        <li>Submit this form.</li>
+        <li>Receive a reference number instantly.</li>
+        <li>A local technician reaches out within 3–5 days.</li>
+      </ol>
+    </aside>
+
+    <!-- form column -->
+    <div class="support-form-col reveal reveal-right">
+      <div class="cat-btn-grid" role="group" aria-label="Request type">
+        <button type="button" class="cat-btn" data-cat="inquiry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <span>Inquiry</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="question">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><circle cx="12" cy="17.5" r=".5" fill="currentColor" stroke="none"/></svg>
+          <span>Question</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="complaint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r=".5" fill="currentColor" stroke="none"/></svg>
+          <span>Complaint</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="repair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Repair</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>Message</span>
+        </button>
+      </div>
+
+      <div class="form-wrap" id="support-form">
+        <h2 style="margin-bottom:1.5rem;">Submit a Request</h2>
+        <form method="POST" novalidate aria-label="Support request form" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+          <div class="form-progress" aria-hidden="true">
+            <span class="form-progress-label">0% complete</span>
+            <div class="form-progress-bar"><div class="form-progress-fill"></div></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <div class="float-field">
+                <input type="text" id="name" name="name" class="form-control"
+                       value="{{ form.get('name','') }}" required placeholder=" ">
+                <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="float-field">
+                <input type="email" id="email" name="email" class="form-control"
+                       value="{{ form.get('email','') }}" required placeholder=" ">
+                <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <div class="float-field">
+                <input type="tel" id="phone" name="phone" class="form-control"
+                       value="{{ form.get('phone','') }}" required placeholder=" ">
+                <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="categorySelect">Request Type <span class="req" aria-hidden="true">*</span></label>
+              <select id="categorySelect" name="category" class="form-control cat-select-hidden" required>
+                <option value="" disabled {% if not form.get('category') %}selected{% endif %}>Select type…</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if form.get('category') == cat %}selected{% endif %}>
+                  {{ cat | title }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="addressGroup" style="display:none;">
+            <label for="address">Service Address <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="address" name="address" class="form-control"
+                   value="{{ form.get('address','') }}" placeholder="Your full address for the technician visit">
+          </div>
+
+          <div class="form-group">
+            <div class="float-field">
+              <input type="text" id="subject" name="subject" class="form-control"
+                     value="{{ form.get('subject','') }}" required placeholder=" ">
+              <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="float-field">
+              <textarea id="message" name="message" class="form-control" required placeholder=" ">{{ form.get('message','') }}</textarea>
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="attachments">Attachments <span style="font-size:.8rem;color:var(--muted);">(optional — max 3 files, 5 MB each; jpg/png/gif/pdf)</span></label>
+            <input type="file" id="attachments" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.pdf" class="form-control" style="padding:.45rem;">
+          </div>
+
+          <div class="support-submit-row">
+            <button type="submit" class="btn btn-submit w-full">Submit Request
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <a href="{{ url_for('public.track') }}" class="text-muted" style="font-size:.88rem;">Track an existing ticket</a>
+          </div>
+        </form>
+      </div>
     </div>
 
-    <div class="form-wrap" id="support-form">
-      <h2 style="margin-bottom:1.5rem;">Submit a Request</h2>
-      <form method="POST" novalidate aria-label="Support request form" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Full Name <span aria-hidden="true" style="color:var(--red)">*</span></label>
-            <input type="text" id="name" name="name" class="form-control"
-                   value="{{ form.get('name','') }}" required placeholder="e.g. Ama Mensah">
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address <span aria-hidden="true" style="color:var(--red)">*</span></label>
-            <input type="email" id="email" name="email" class="form-control"
-                   value="{{ form.get('email','') }}" required placeholder="you@example.com">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="phone">Phone Number <span aria-hidden="true" style="color:var(--red)">*</span></label>
-            <input type="tel" id="phone" name="phone" class="form-control"
-                   value="{{ form.get('phone','') }}" required placeholder="+63 9XX XXX XXXX">
-          </div>
-          <div class="form-group">
-            <label for="categorySelect">Request Type <span aria-hidden="true" style="color:var(--red)">*</span></label>
-            <select id="categorySelect" name="category" class="form-control" required>
-              <option value="" disabled {% if not form.get('category') %}selected{% endif %}>Select type…</option>
-              {% for cat in categories %}
-              <option value="{{ cat }}" {% if form.get('category') == cat %}selected{% endif %}>
-                {{ cat | title }}
-              </option>
-              {% endfor %}
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group" id="addressGroup" style="display:none;">
-          <label for="address">Service Address <span aria-hidden="true" style="color:var(--red)">*</span></label>
-          <input type="text" id="address" name="address" class="form-control"
-                 value="{{ form.get('address','') }}" placeholder="Your full address for the technician visit">
-        </div>
-
-        <div class="form-group">
-          <label for="subject">Subject <span aria-hidden="true" style="color:var(--red)">*</span></label>
-          <input type="text" id="subject" name="subject" class="form-control"
-                 value="{{ form.get('subject','') }}" required placeholder="Brief description of your request">
-        </div>
-
-        <div class="form-group">
-          <label for="message">Message <span aria-hidden="true" style="color:var(--red)">*</span></label>
-          <textarea id="message" name="message" class="form-control" required
-                    placeholder="Provide as much detail as possible so we can help you faster…">{{ form.get('message','') }}</textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="attachments">Attachments <span style="font-size:.8rem;color:var(--muted);">(optional — max 3 files, 5 MB each; jpg/png/gif/pdf)</span></label>
-          <input type="file" id="attachments" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.pdf" class="form-control" style="padding:.45rem;">
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-          <button type="submit" class="btn btn-primary">Submit Request →</button>
-          <a href="{{ url_for('public.track') }}" class="text-muted" style="font-size:.88rem;">Track an existing ticket</a>
-        </div>
-      </form>
-    </div>
-
+  <div class="container">
     <div class="card mt-3" style="background:rgba(26,74,92,.04);border-radius:var(--radius);padding:1.2rem 1.5rem;">
       <p style="font-size:.88rem;color:var(--muted);margin:0;">
         💡 <strong>Tip:</strong> After submitting, you will receive a reference number. Use it with your email on the
         <a href="{{ url_for('public.track') }}">Track Request</a> page to follow the progress of your request.
       </p>
     </div>
-
   </div>
 </section>
 {% endblock %}
