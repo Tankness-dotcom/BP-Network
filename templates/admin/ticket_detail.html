@@ -3,15 +3,24 @@
 {% block topbar_title %}Ticket {{ ticket.ref }}{% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <h2>
-    <a href="{{ url_for('admin.tickets') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Tickets</a>
-    {{ ticket.subject }}
-  </h2>
-  <div style="display:flex;gap:.5rem;align-items:center;">
-    <span class="badge badge-{{ ticket.status | replace(' ','-') }}" style="font-size:.85rem;">{{ ticket.status | title }}</span>
-    <button onclick="window.print()" class="btn btn-xs btn-ghost no-print" title="Print ticket">🖨 Print</button>
-  </div>
+<nav class="admin-breadcrumb">
+  <a href="{{ url_for('admin.tickets') }}">Tickets</a>
+  <span>›</span>
+  <span>{{ ticket.ref }}</span>
+</nav>
+
+<div class="ticket-hero-card">
+  <header>
+    <div class="ticket-hero-left">
+      <code class="ticket-hero-ref">{{ ticket.ref }}</code>
+      <h2 class="ticket-hero-subject">{{ ticket.subject }}</h2>
+      <div class="ticket-hero-meta">
+        <span class="badge badge-{{ ticket.status | replace(' ','-') }}">{{ ticket.status | title }}</span>
+        <span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span>
+        <time>{{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+      </div>
+    </div>
+  </header>
 </div>
 
 <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start;">
@@ -19,33 +28,39 @@
   <!-- LEFT: thread -->
   <div>
     <!-- original message -->
-    <div class="thread-msg" style="margin-bottom:1rem;">
-      <div class="thread-meta">
-        <strong>{{ ticket.name }}</strong>
-        <span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span>
-        <time>{{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+    <div class="chat-row chat-row-customer">
+      <div class="chat-avatar">{{ ticket.name[0]|upper }}</div>
+      <div class="chat-bubble chat-bubble-customer">
+        <div class="thread-meta">
+          <strong>{{ ticket.name }}</strong>
+          <span class="badge badge-{{ ticket.category }}">{{ ticket.category | title }}</span>
+          <time>{{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+        </div>
+        <p>{{ ticket.message }}</p>
       </div>
-      <p style="color:var(--text);line-height:1.75;">{{ ticket.message }}</p>
     </div>
 
     <!-- replies -->
     {% if replies %}
     <div class="thread">
       {% for r in replies %}
-      <div class="thread-msg staff">
-        <div class="thread-meta">
-          <strong>{{ r.author_name }}</strong>
-          <span style="font-size:.78rem;background:rgba(249,115,22,.1);color:var(--orange);padding:.1rem .5rem;border-radius:2rem;">Staff Reply</span>
-          <time>{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+      <div class="chat-row chat-row-staff">
+        <div class="chat-bubble chat-bubble-staff">
+          <div class="thread-meta">
+            <strong>{{ r.author_name }}</strong>
+            <span style="font-size:.78rem;background:rgba(255,255,255,.2);color:inherit;padding:.1rem .5rem;border-radius:2rem;">Staff Reply</span>
+            <time>{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+          </div>
+          <p>{{ r.body }}</p>
         </div>
-        <p style="color:var(--text);line-height:1.75;">{{ r.body }}</p>
+        <div class="chat-avatar chat-avatar-staff">{{ r.author_name[0]|upper }}</div>
       </div>
       {% endfor %}
     </div>
     {% endif %}
 
     <!-- reply form -->
-    <div class="form-wrap mt-3 no-print">
+    <div class="reply-form-card no-print">
       <h4 style="margin-bottom:.75rem;">Add Reply</h4>
 
       <!-- Rich text toolbar -->
@@ -67,7 +82,7 @@
           <label for="replyAttach">Attachments <span style="font-size:.8rem;color:var(--muted);">(optional — max 3, 5 MB each; jpg/png/gif/pdf)</span></label>
           <input type="file" id="replyAttach" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.pdf" class="form-control" style="padding:.45rem;">
         </div>
-        <button type="submit" class="btn btn-primary">Send Reply</button>
+        <button type="submit" class="btn btn-submit">Send Reply</button>
       </form>
     </div>
 
@@ -125,11 +140,13 @@
           <input type="hidden" name="action" value="status">
           <div class="form-group">
             <label for="statusSelect">Set Status</label>
-            <select id="statusSelect" name="status" class="form-control">
-              {% for s in statuses %}
-              <option value="{{ s }}" {% if s == ticket.status %}selected{% endif %}>{{ s | title }}</option>
-              {% endfor %}
-            </select>
+            <div class="pill-selector">
+              <select id="statusSelect" name="status" class="form-control">
+                {% for s in statuses %}
+                <option value="{{ s }}" {% if s == ticket.status %}selected{% endif %}>{{ s | title }}</option>
+                {% endfor %}
+              </select>
+            </div>
           </div>
           <button type="submit" class="btn btn-teal btn-sm w-full" style="justify-content:center;">Update</button>
         </form>
@@ -145,12 +162,14 @@
           <input type="hidden" name="action" value="assign">
           <div class="form-group">
             <label for="assignSelect">Assign To</label>
-            <select id="assignSelect" name="assigned_to" class="form-control">
-              <option value="">— Unassigned —</option>
-              {% for u in all_users %}
-              <option value="{{ u.id }}" {% if ticket.assigned_to == u.id %}selected{% endif %}>{{ u.name }}</option>
-              {% endfor %}
-            </select>
+            <div class="pill-selector">
+              <select id="assignSelect" name="assigned_to" class="form-control">
+                <option value="">— Unassigned —</option>
+                {% for u in all_users %}
+                <option value="{{ u.id }}" {% if ticket.assigned_to == u.id %}selected{% endif %}>{{ u.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
           </div>
           <button type="submit" class="btn btn-teal btn-sm w-full" style="justify-content:center;">Assign</button>
         </form>

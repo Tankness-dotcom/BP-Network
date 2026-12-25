@@ -2927,3 +2927,227 @@ footer::after {
 [data-theme='dark'] .login-form-header h1 {
   color: var(--text);
 }
+
+/* == TICKET DETAIL PREMIUM == */
+.admin-breadcrumb {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.admin-breadcrumb a { color: var(--muted); text-decoration: none; }
+.admin-breadcrumb a:hover { color: var(--teal); }
+.admin-breadcrumb span { color: var(--border); margin: 0 .4rem; }
+
+.ticket-hero-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+.ticket-hero-card header {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  color: white;
+  padding: 2rem;
+}
+.ticket-hero-ref {
+  font-family: monospace;
+  font-size: .9rem;
+  background: rgba(255,255,255,.15);
+  border-radius: .3rem;
+  padding: .15rem .6rem;
+  margin-bottom: .5rem;
+  display: inline-block;
+}
+.ticket-hero-subject {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: .75rem;
+}
+.ticket-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.ticket-hero-meta time {
+  font-size: .82rem;
+  opacity: .85;
+}
+
+/* == CHAT BUBBLES == */
+.chat-row {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.chat-row-staff { flex-direction: row-reverse; }
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .82rem;
+  background: var(--bg-alt);
+  color: var(--teal-dark);
+}
+.chat-avatar-staff {
+  background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+  color: white;
+}
+.chat-bubble {
+  max-width: 75%;
+  border-radius: 1rem;
+  padding: .85rem 1.1rem;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.chat-bubble-customer {
+  background: white;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: .25rem;
+}
+.chat-bubble-staff {
+  background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+  color: white;
+  border-bottom-right-radius: .25rem;
+}
+.chat-bubble .thread-meta {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+  margin-bottom: .4rem;
+  font-size: .8rem;
+}
+.chat-bubble-staff .thread-meta { color: rgba(255,255,255,.85); }
+.chat-bubble-staff p { color: white; margin: 0; }
+.chat-bubble-customer p { margin: 0; }
+
+/* == REPLY FORM CARD == */
+.reply-form-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+/* == PILL SELECTOR == */
+.pill-selector select {
+  border-radius: var(--radius-pill);
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* == CUSTOMERS LIST PREMIUM == */
+.cust-row-name {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.cust-avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+  color: white;
+  font-weight: 700;
+  font-size: .82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.plan-pill {
+  border-radius: var(--radius-pill);
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .15rem .7rem;
+  display: inline-block;
+}
+.plan-pill-0 { background: #f1f5f9; color: var(--muted); }
+.plan-pill-1 { background: #e6f0f4; color: var(--teal); }
+.plan-pill-2 { background: #e8eef8; color: var(--blue); }
+.plan-pill-3 { background: rgba(249,115,22,.12); color: var(--orange-dark, #c2410c); }
+
+/* == CUSTOMER PROFILE CARD == */
+.customer-profile-card {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.customer-profile-header {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  padding: 2rem;
+  text-align: center;
+  color: white;
+}
+.customer-avatar-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-mid), var(--blue));
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto .75rem;
+  border: 3px solid rgba(255,255,255,.3);
+}
+.profile-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+.profile-stats-row > div {
+  background: white;
+  padding: .75rem 1rem;
+  text-align: center;
+}
+
+/* == REF PILL == */
+.ref-pill {
+  font-family: monospace;
+  font-size: .82rem;
+  background: var(--bg-alt);
+  color: var(--teal);
+  border-radius: .3rem;
+  padding: .1rem .45rem;
+  font-weight: 600;
+}
+
+/* == ADMIN FORM PAGE == */
+.admin-form-page { max-width: 640px; }
+
+/* == DARK MODE ADJUSTMENTS == */
+[data-theme='dark'] .chat-bubble-customer {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme='dark'] .reply-form-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme='dark'] .profile-stats-row > div {
+  background: var(--surface);
+}
+[data-theme='dark'] .ref-pill {
+  background: var(--bg-alt);
+}
+
