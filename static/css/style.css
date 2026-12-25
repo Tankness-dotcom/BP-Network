@@ -3121,16 +3121,7 @@ footer::after {
   text-align: center;
 }
 
-/* == REF PILL == */
-.ref-pill {
-  font-family: monospace;
-  font-size: .82rem;
-  background: var(--bg-alt);
-  color: var(--teal);
-  border-radius: .3rem;
-  padding: .1rem .45rem;
-  font-weight: 600;
-}
+/* == REF PILL == (consolidated — see first definition above) */
 
 /* == ADMIN FORM PAGE == */
 .admin-form-page { max-width: 640px; }
