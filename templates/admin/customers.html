@@ -28,11 +28,11 @@
     <tbody>
       {% for c in customers %}
       <tr>
-        <td><strong>{{ c.name }}</strong></td>
+        <td><div class="cust-row-name"><div class="cust-avatar-sm">{{ c.name[0]|upper }}</div><strong>{{ c.name }}</strong></div></td>
         <td style="font-size:.85rem;color:var(--muted);">{{ c.email }}</td>
         <td style="font-size:.85rem;">{{ c.phone or '—' }}</td>
         <td style="font-size:.85rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.address or '—' }}</td>
-        <td>{% if c.plan %}<span class="badge badge-active">{{ c.plan.name }}</span>{% else %}—{% endif %}</td>
+        <td>{% if c.plan %}<span class="plan-pill plan-pill-{{ loop.index0 % 4 }}">{{ c.plan.name }}</span>{% else %}—{% endif %}</td>
         <td style="font-size:.8rem;color:var(--muted);">{{ c.created_at.strftime('%d %b %Y') }}</td>
         <td style="white-space:nowrap;">
           <a href="{{ url_for('admin.customer_detail', cid=c.id) }}" class="btn btn-xs btn-teal">View</a>

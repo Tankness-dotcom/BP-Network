@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initToasts();
   initBulkActions();
   initNewTicketBadge();
+  initAdminAnimations();
 });
 
 // ── mobile nav toggle ──────────────────────────────────────────
@@ -242,10 +243,10 @@ function initBulkActions() {
   function updateBar() {
     var checked = getChecked();
     if (checked.length > 0) {
-      bar.style.display = "flex";
+      bar.classList.add("open");
       countSpan.textContent = checked.length + " selected";
     } else {
-      bar.style.display = "none";
+      bar.classList.remove("open");
     }
   }
 
@@ -388,3 +389,97 @@ window.BPRich = {
     ta.setSelectionRange(start + 2, start + 2);
   },
 };
+
+// ══════════════════════════════════════════════════════════
+//  ADMIN ANIMATIONS INIT
+// ══════════════════════════════════════════════════════════
+function initAdminAnimations() {
+  if (!document.querySelector('.admin-layout')) return;
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // (0) Welcome banner greeting + date
+  var greetingEl = document.getElementById('dashGreeting');
+  var dateEl = document.getElementById('dashDate');
+  if (greetingEl || dateEl) {
+    var now = new Date();
+    var hour = now.getHours();
+    var timeLabel = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+    if (greetingEl) {
+      var nameText = greetingEl.textContent.replace(/^Good \w+,/, 'Good ' + timeLabel + ',');
+      greetingEl.textContent = nameText;
+    }
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+  }
+
+  // (i) .admin-topbar.scrolled on scroll
+  var topbar = document.querySelector('.admin-topbar');
+  if (topbar) {
+    var adminMain = document.querySelector('.admin-main');
+    var scrollTarget = adminMain || window;
+    scrollTarget.addEventListener('scroll', function () {
+      var scrollTop = adminMain ? adminMain.scrollTop : (window.scrollY || window.pageYOffset);
+      if (scrollTop > 8) {
+        topbar.classList.add('scrolled');
+      } else {
+        topbar.classList.remove('scrolled');
+      }
+    });
+  }
+
+  if (!prefersReduced) {
+    // (ii) staggered .visible on .stat-card elements
+    document.querySelectorAll('.stat-card').forEach(function (card, i) {
+      setTimeout(function () {
+        card.classList.add('visible');
+      }, i * 100);
+    });
+
+    // (iii) countUp on .stat-value[data-target] elements over 600ms
+    document.querySelectorAll('.stat-value[data-target]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      if (isNaN(target)) return;
+      var start = 0;
+      var duration = 600;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        var elapsed = timestamp - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        el.textContent = Math.round(start + (target - start) * progress);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // (iv) relative timestamps on .rel-time[data-timestamp] elements
+  // Supports both ISO 8601 strings (from Jinja .isoformat()) and UNIX integer seconds
+  document.querySelectorAll('.rel-time[data-timestamp]').forEach(function (el) {
+    var raw = el.getAttribute('data-timestamp');
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) {
+      // fall back: try treating it as a UNIX timestamp in seconds
+      var ts = parseInt(raw, 10);
+      if (isNaN(ts)) return;
+      d = new Date(ts * 1000);
+    }
+    var diff = Math.round((Date.now() - d) / 60000); // minutes
+    var text;
+    if (diff < 1) {
+      text = 'just now';
+    } else if (diff < 60) {
+      text = diff + 'm ago';
+    } else if (diff < 1440) {
+      text = Math.round(diff / 60) + 'h ago';
+    } else {
+      text = Math.round(diff / 1440) + 'd ago';
+    }
+    el.textContent = text;
+  });
+}

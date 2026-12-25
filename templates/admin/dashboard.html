@@ -3,16 +3,22 @@
 {% block topbar_title %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <h2>Overview</h2>
-  <span class="text-muted" style="font-size:.88rem;">Welcome back, {{ current_user.name }}</span>
+<!-- WELCOME BANNER -->
+<div class="dash-welcome">
+  <div class="dash-welcome-left">
+    <div class="dash-welcome-greeting" id="dashGreeting">Good morning, {{ current_user.name }} 👋</div>
+    <div class="dash-welcome-sub">Here's what's happening with BP Network today.</div>
+  </div>
+  <div class="dash-welcome-right">
+    <span class="dash-date" id="dashDate"></span>
+  </div>
 </div>
 
-<!-- DATE FILTER PILLS -->
-<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+<!-- DATE FILTER — PERIOD SEGMENTED CONTROL -->
+<div class="period-segmented" style="margin-bottom:1.25rem;">
   {% for label, value in [('All Time','all'),('Today','today'),('This Week','week'),('This Month','month')] %}
   <a href="{{ url_for('admin.dashboard', period=value) }}"
-     class="btn btn-xs {% if period == value %}btn-teal{% else %}btn-ghost{% endif %}">
+     class="{% if period == value %}active{% endif %}">
     {{ label }}
   </a>
   {% endfor %}
@@ -21,61 +27,118 @@
 <!-- STAT CARDS -->
 <div class="stat-grid">
   <div class="stat-card">
-    <div class="stat-icon">👥</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="2.5"/>
+        <path d="M2 20c0-3.3 2.7-6 6-6h2"/><path d="M14 14c3.3 0 6 2.7 6 6"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ total_customers }}</div>
+      <div class="stat-value" data-target="{{ total_customers }}">{{ total_customers }}</div>
       <div class="stat-label">Customers</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card orange">
-    <div class="stat-icon">🎫</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ total_tickets }}</div>
+      <div class="stat-value" data-target="{{ total_tickets }}">{{ total_tickets }}</div>
       <div class="stat-label">Total Tickets</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card red">
-    <div class="stat-icon">🔴</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ open_tickets }}</div>
+      <div class="stat-value" data-target="{{ open_tickets }}">{{ open_tickets }}</div>
       <div class="stat-label">Open Tickets</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card blue">
-    <div class="stat-icon">🔄</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 4v6h-6"/>
+        <path d="M1 20v-6h6"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ in_progress }}</div>
+      <div class="stat-value" data-target="{{ in_progress }}">{{ in_progress }}</div>
       <div class="stat-label">In Progress</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card green">
-    <div class="stat-icon">✅</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ resolved }}</div>
+      <div class="stat-value" data-target="{{ resolved }}">{{ resolved }}</div>
       <div class="stat-label">Resolved</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card purple">
-    <div class="stat-icon">📶</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+        <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <line x1="12" y1="20" x2="12.01" y2="20"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ total_plans }}</div>
+      <div class="stat-value" data-target="{{ total_plans }}">{{ total_plans }}</div>
       <div class="stat-label">Active Plans</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   <div class="stat-card">
-    <div class="stat-icon">📌</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ my_tickets }}</div>
+      <div class="stat-value" data-target="{{ my_tickets }}">{{ my_tickets }}</div>
       <div class="stat-label">My Open Tickets</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
+
   {% if current_user.role == 'super_admin' %}
   <div class="stat-card">
-    <div class="stat-icon">🔑</div>
+    <div class="stat-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+      </svg>
+    </div>
     <div class="stat-info">
-      <div class="stat-value">{{ total_users }}</div>
+      <div class="stat-value" data-target="{{ total_users }}">{{ total_users }}</div>
       <div class="stat-label">Staff Users</div>
     </div>
+    <div class="stat-trend">▲</div>
   </div>
   {% endif %}
 </div>
@@ -84,31 +147,34 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.75rem;" class="charts-row">
 
   <!-- ticket categories bar chart -->
-  <div class="card">
-    <div class="card-header"><h3>Tickets by Category</h3></div>
-    <div class="card-body" style="padding-top:1rem;">
-      <canvas id="catChart" width="380" height="220" style="max-width:100%;" aria-label="Bar chart showing ticket counts per category"></canvas>
+  <div class="chart-card">
+    <div class="card">
+      <div class="card-header"><h3>Tickets by Category</h3></div>
+      <div class="card-body chart-body" style="padding-top:1rem;">
+        <canvas id="catChart" width="380" height="220" style="max-width:100%;" aria-label="Bar chart showing ticket counts per category"></canvas>
+      </div>
     </div>
   </div>
 
   <!-- ticket status donut -->
-  <div class="card">
-    <div class="card-header"><h3>Ticket Status Breakdown</h3></div>
-    <div class="card-body" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
-      <canvas id="statusChart" width="200" height="200" aria-label="Donut chart of ticket statuses"></canvas>
-      <div>
-        {% for label, val, color in [
-          ("Open",        open_tickets, "#f97316"),
-          ("In Progress", in_progress,  "#1a3caa"),
-          ("Resolved",    resolved,     "#16a34a"),
-          ("Closed",      closed,       "#94a3b8"),
-        ] %}
-        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.88rem;">
-          <span style="width:12px;height:12px;border-radius:50%;background:{{ color }};flex-shrink:0;"></span>
-          <span style="color:var(--muted);">{{ label }}</span>
-          <strong style="margin-left:auto;padding-left:1rem;">{{ val }}</strong>
+  <div class="chart-card">
+    <div class="card">
+      <div class="card-header"><h3>Ticket Status Breakdown</h3></div>
+      <div class="card-body chart-body" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <canvas id="statusChart" width="200" height="200" aria-label="Donut chart of ticket statuses"></canvas>
+        <div class="chart-legend">
+          {% for label, val, color in [
+            ("Open",        open_tickets, "#f97316"),
+            ("In Progress", in_progress,  "#1a3caa"),
+            ("Resolved",    resolved,     "#16a34a"),
+            ("Closed",      closed,       "#94a3b8"),
+          ] %}
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.88rem;">
+            <span class="legend-pill" style="background:{{ color }};color:#fff;">{{ label }}</span>
+            <strong style="margin-left:auto;padding-left:1rem;">{{ val }}</strong>
+          </div>
+          {% endfor %}
         </div>
-        {% endfor %}
       </div>
     </div>
   </div>
@@ -122,6 +188,7 @@
   <div class="card">
     <div class="card-header"><h3>Plan Subscribers</h3></div>
     <div class="card-body" style="padding:0;">
+      {% set max_subs = plans|map(attribute='subscriber_count')|max|default(1) %}
       <table aria-label="Plan subscriber counts">
         <thead>
           <tr><th>Plan</th><th>Speed</th><th>Subscribers</th></tr>
@@ -131,7 +198,12 @@
           <tr>
             <td>{{ plan.name }}</td>
             <td><span style="font-size:.8rem;color:var(--muted);">{{ plan.speed }}</span></td>
-            <td><strong>{{ plan.subscriber_count }}</strong></td>
+            <td>
+              <strong>{{ plan.subscriber_count }}</strong>
+              <div class="sub-bar-wrap">
+                <div class="sub-bar" style="width:{{ (plan.subscriber_count / (max_subs or 1) * 100)|int }}%"></div>
+              </div>
+            </td>
           </tr>
           {% endfor %}
         </tbody>
@@ -153,11 +225,14 @@
         <tbody>
           {% for t in recent_tickets %}
           <tr>
-            <td><a href="{{ url_for('admin.ticket_detail', tid=t.id) }}" style="font-weight:600;color:var(--teal);">{{ t.ref }}</a></td>
+            <td><a href="{{ url_for('admin.ticket_detail', tid=t.id) }}" style="font-weight:600;color:var(--teal);"><code class="ref-pill">{{ t.ref }}</code></a></td>
             <td>{{ t.name }}</td>
             <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.subject }}</td>
             <td><span class="badge badge-{{ t.category }}">{{ t.category | title }}</span></td>
-            <td><span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span></td>
+            <td>
+              <span class="status-dot status-dot-{{ t.status|replace(' ','-') }}"></span>
+              <span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span>
+            </td>
             <td style="font-size:.8rem;color:var(--muted);white-space:nowrap;">{{ t.created_at.strftime('%d %b %Y') }}</td>
           </tr>
           {% endfor %}

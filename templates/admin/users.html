@@ -18,14 +18,24 @@
       <tr>
         <td>
           <div style="display:flex;align-items:center;gap:.6rem;">
-            <div style="width:32px;height:32px;border-radius:50%;background:var(--gradient);color:var(--white);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              {{ u.name[0] | upper }}
-            </div>
+            {% if u.role == 'super_admin' %}
+            <div class="user-avatar-cell ua-gold">{{ u.name[0] | upper }}</div>
+            {% elif u.role == 'admin' %}
+            <div class="user-avatar-cell ua-blue">{{ u.name[0] | upper }}</div>
+            {% else %}
+            <div class="user-avatar-cell ua-teal">{{ u.name[0] | upper }}</div>
+            {% endif %}
             <strong>{{ u.name }}</strong>
           </div>
         </td>
         <td style="font-size:.85rem;color:var(--muted);">{{ u.email }}</td>
-        <td><span class="badge badge-{{ u.role }}">{{ u.role | replace('_',' ') | title }}</span></td>
+        <td>
+          {% if u.role == 'staff' %}
+            <span class="badge badge-staff">{{ u.role | replace('_',' ') | title }}</span>
+          {% else %}
+            <span class="badge badge-{{ u.role }}">{{ u.role | replace('_',' ') | title }}</span>
+          {% endif %}
+        </td>
         <td>
           {% if u.active %}<span class="badge badge-active">Active</span>
           {% else %}<span class="badge badge-inactive">Inactive</span>{% endif %}

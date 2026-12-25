@@ -3,35 +3,68 @@
 {% block topbar_title %}Customer Profile{% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <h2>
-    <a href="{{ url_for('admin.customers') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Customers</a>
-    {{ customer.name }}
-  </h2>
-  {% if current_user.role in ('admin','super_admin') %}
+<nav class="admin-breadcrumb">
+  <a href="{{ url_for('admin.customers') }}">Customers</a>
+  <span>›</span>
+  <span>{{ customer.name }}</span>
+</nav>
+
+{% if current_user.role in ('admin','super_admin') %}
+<div style="margin-bottom:1rem;">
   <a href="{{ url_for('admin.customer_edit', cid=customer.id) }}" class="btn btn-ghost btn-sm">Edit Profile</a>
-  {% endif %}
 </div>
+{% endif %}
 
 <div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;">
 
   <!-- profile card -->
-  <div class="card">
-    <div class="card-header"><h3>Contact Details</h3></div>
-    <div class="card-body">
-      <div style="text-align:center;margin-bottom:1.5rem;">
-        <div style="width:72px;height:72px;border-radius:50%;background:var(--gradient);color:var(--white);font-size:1.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;">
-          {{ customer.name[0] | upper }}
-        </div>
-        <strong style="font-size:1.1rem;">{{ customer.name }}</strong>
-        {% if customer.plan %}
-        <div style="margin-top:.4rem;"><span class="badge badge-active">{{ customer.plan.name }}</span></div>
-        {% endif %}
+  <div class="customer-profile-card">
+    <div class="customer-profile-header">
+      <div class="customer-avatar-lg">{{ customer.name[0] | upper }}</div>
+      <strong style="font-size:1.1rem;display:block;">{{ customer.name }}</strong>
+      {% if customer.plan %}
+      <div style="margin-top:.4rem;"><span class="badge badge-active">{{ customer.plan.name }}</span></div>
+      {% endif %}
+    </div>
+    <div class="profile-stats-row">
+      <div>
+        <div style="font-size:1.3rem;font-weight:800;color:var(--teal);">{{ tickets | length }}</div>
+        <div style="font-size:.75rem;color:var(--muted);">Tickets</div>
       </div>
-      <div class="info-row"><span class="label">Email</span><a href="mailto:{{ customer.email }}" style="font-size:.88rem;">{{ customer.email }}</a></div>
-      <div class="info-row"><span class="label">Phone</span>{{ customer.phone or '—' }}</div>
-      <div class="info-row"><span class="label">Address</span>{{ customer.address or '—' }}</div>
-      <div class="info-row"><span class="label">Joined</span><time>{{ customer.created_at.strftime('%d %b %Y') }}</time></div>
+      <div>
+        <div style="font-size:1rem;font-weight:700;color:var(--text);">{{ customer.plan.name if customer.plan else '—' }}</div>
+        <div style="font-size:.75rem;color:var(--muted);">Plan</div>
+      </div>
+      <div>
+        <div style="font-size:.88rem;font-weight:600;color:var(--text);">{{ customer.created_at.strftime('%b %Y') }}</div>
+        <div style="font-size:.75rem;color:var(--muted);">Joined</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <span class="label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:.25rem;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email
+        </span>
+        <a href="mailto:{{ customer.email }}" style="font-size:.88rem;">{{ customer.email }}</a>
+      </div>
+      <div class="info-row">
+        <span class="label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:.25rem;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.74a16 16 0 006.29 6.29l1.06-1.16a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Phone
+        </span>
+        {{ customer.phone or '—' }}
+      </div>
+      <div class="info-row">
+        <span class="label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:.25rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Address
+        </span>
+        {{ customer.address or '—' }}
+      </div>
+      <div class="info-row">
+        <span class="label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:.25rem;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Joined
+        </span>
+        <time>{{ customer.created_at.strftime('%d %b %Y') }}</time>
+      </div>
       {% if customer.notes %}
       <hr class="divider">
       <div><strong style="font-size:.82rem;color:var(--muted);text-transform:uppercase;">Notes</strong></div>
@@ -55,7 +88,7 @@
         <tbody>
           {% for t in tickets %}
           <tr>
-            <td><strong style="color:var(--teal);">{{ t.ref }}</strong></td>
+            <td><code class="ref-pill">{{ t.ref }}</code></td>
             <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.subject }}</td>
             <td><span class="badge badge-{{ t.category }}">{{ t.category | title }}</span></td>
             <td><span class="badge badge-{{ t.status | replace(' ','-') }}">{{ t.status | title }}</span></td>
