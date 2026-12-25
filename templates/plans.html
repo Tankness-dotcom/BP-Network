@@ -7,7 +7,7 @@
 <!-- hero banner matching the promo -->
 <section class="plans-hero" aria-labelledby="plans-hero-heading">
   <div class="plans-hero-inner container">
-    <div class="plans-hero-text">
+    <div class="plans-hero-text reveal">
       <div class="boosted-label" aria-hidden="true">
         <span class="b-letter">B</span>OOSTED
       </div>
@@ -21,14 +21,17 @@
         Bongabon-Palayan City Branch
       </div>
     </div>
-    <div class="plans-grid-promo" id="plans-list-heading">
+    <div class="plans-grid-promo reveal stagger" id="plans-list-heading">
       {% set featured_idx = 2 %}
       {% for plan in plans %}
-      <article class="promo-plan-card {% if loop.index0 == featured_idx %}featured{% endif %}"
+      <article class="promo-plan-card {% if loop.index0 == featured_idx %}featured{% endif %}" style="--i:{{ loop.index0 }}"
                aria-label="{{ plan.name }} – {{ plan.speed }} at ₱{{ '%.0f'|format(plan.price) }}/month">
         <div class="promo-plan-label">PLAN</div>
-        <div class="promo-plan-price">₱{{ "%.0f"|format(plan.price) }}</div>
-        <div class="promo-plan-speed">{{ plan.speed }}</div>
+        <div class="promo-plan-price price-pop">₱{{ "%.0f"|format(plan.price) }}</div>
+        <div class="promo-plan-speed plan-speed">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a14 14 0 0 1 19 0"/><path d="M6 13a9 9 0 0 1 12 0"/><path d="M9.5 16.5a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>{{ plan.speed }}</span>
+        </div>
       </article>
       {% endfor %}
     </div>
@@ -38,21 +41,24 @@
 <!-- detailed plan cards -->
 <section class="section" aria-labelledby="detailed-plans-heading">
   <div class="container">
-    <div class="section-title">
+    <div class="section-title reveal">
       <h2 id="detailed-plans-heading">Choose Your Plan</h2>
       <p>All plans include unlimited data, free installation, 24/7 support, and a free router.</p>
     </div>
 
-    <div class="plan-grid">
+    <div class="plan-grid reveal stagger">
       {% for plan in plans %}
-      <article class="plan-card {% if loop.index == 3 %}featured{% endif %}"
+      <article class="plan-card {% if loop.index == 3 %}featured{% endif %}" style="--i:{{ loop.index0 }}"
                aria-label="{{ plan.name }} detail card">
         {% if loop.index == 3 %}
-          <div class="popular-tag">Most Popular</div>
+          <div class="plan-ribbon">Popular</div>
         {% endif %}
         <h3>{{ plan.name }}</h3>
-        <div class="plan-speed">{{ plan.speed }}</div>
-        <div class="plan-price">₱{{ "%.0f"|format(plan.price) }}<span>/month</span></div>
+        <div class="plan-speed">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a14 14 0 0 1 19 0"/><path d="M6 13a9 9 0 0 1 12 0"/><path d="M9.5 16.5a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>{{ plan.speed }}</span>
+        </div>
+        <div class="plan-price price-pop">₱{{ "%.0f"|format(plan.price) }}<span>/month</span></div>
         <p class="plan-desc">{{ plan.description }}</p>
         <ul class="plan-features">
           <li>✓ Unlimited data</li>
@@ -75,10 +81,10 @@
 <!-- comparison table -->
 <section class="section" style="background:var(--white);padding-top:1rem;" aria-labelledby="compare-heading">
   <div class="container">
-    <div class="section-title">
+    <div class="section-title reveal">
       <h2 id="compare-heading">Plan Comparison</h2>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table aria-label="Internet plan comparison">
         <thead>
           <tr>
@@ -112,13 +118,21 @@
   </div>
 </section>
 
-<section class="cta-band" aria-labelledby="plans-cta">
+<section class="cta-premium" aria-labelledby="plans-cta">
+  <div class="cta-glow glow-a" aria-hidden="true"></div>
+  <div class="cta-glow glow-b" aria-hidden="true"></div>
+  <div class="cta-dots" aria-hidden="true"></div>
   <div class="container">
-    <h2 id="plans-cta">Not sure which plan fits you?</h2>
+    <h2 id="plans-cta">Not sure which plan <span class="hero-gradient-text">fits you</span>?</h2>
     <p>Send us a message and our team will recommend the best option for your needs and location.</p>
     <div class="hero-actions">
-      <a href="{{ url_for('public.support') }}?category=inquiry" class="btn btn-primary">Ask Us Now</a>
-      <a href="{{ url_for('public.support') }}?category=repair"  class="btn btn-outline">Report an Issue</a>
+      <a href="{{ url_for('public.support') }}?category=inquiry" class="btn btn-hero-primary">Ask Us Now</a>
+      <a href="{{ url_for('public.support') }}?category=repair" class="btn btn-hero-ghost">Report an Issue</a>
+    </div>
+    <div class="cta-trust">
+      <span>Free installation</span>
+      <span>No contracts</span>
+      <span>Local team in Nueva Ecija</span>
     </div>
   </div>
 </section>
@@ -283,6 +297,15 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: .5rem;
+}
+
+/* premium additions (FEAT-004): promo speed badge SVG + price entrance */
+.promo-plan-speed.plan-speed { display: inline-flex; align-items: center; gap: .35rem; }
+.promo-plan-card .promo-plan-speed svg { width: 12px; height: 12px; color: rgba(255,255,255,.85); }
+.promo-plan-card.featured .promo-plan-speed svg { color: var(--teal-dark); }
+.plans-grid-promo.visible .promo-plan-price.price-pop,
+.reveal.stagger.visible .plan-card .plan-price.price-pop {
+  animation: price-pop .6s var(--ease-spring) both;
 }
 </style>
 {% endblock %}

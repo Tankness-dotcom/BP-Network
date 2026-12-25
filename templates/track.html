@@ -3,16 +3,17 @@
 {% block meta_desc %}Check the status of your support ticket or service request with BP Network ICT Corporation.{% endblock %}
 
 {% block content %}
-<section class="hero" style="padding:4rem 1.25rem 3.5rem;" aria-labelledby="track-hero">
-  <div class="container">
-    <h1 id="track-hero">Track Your Request</h1>
+<section class="page-hero reveal" aria-labelledby="track-hero">
+  <div class="container page-hero-inner">
+    <span class="hero-eyebrow">Ticket status</span>
+    <h1 id="track-hero">Track Your <span class="hero-gradient-text">Request</span></h1>
     <p>Enter your ticket reference number and email to check the current status.</p>
   </div>
 </section>
 
 <section class="section-sm">
   <div class="container" style="max-width:680px;">
-    <div class="form-wrap">
+    <div class="form-wrap reveal reveal-scale">
       <h2 style="margin-bottom:1.25rem;">Find Your Ticket</h2>
       <form method="GET" aria-label="Ticket search form">
         <div class="form-row">
@@ -32,7 +33,7 @@
     </div>
 
     {% if ticket %}
-    <div class="ticket-info-box mt-4" aria-label="Ticket details">
+    <div class="ticket-info-box mt-4 reveal" aria-label="Ticket details">
       <div class="ticket-info-header">
         <h3>{{ ticket.subject }}</h3>
         <span class="badge badge-{{ ticket.status | replace(' ', '-') }}">{{ ticket.status | title }}</span>
@@ -111,7 +112,7 @@
       </div>
     </div>
     {% elif searched %}
-    <div class="card mt-4">
+    <div class="card mt-4 reveal">
       <div class="card-body empty-state">
         <div class="icon">🔍</div>
         <p>No ticket found with that reference and email combination.</p>
