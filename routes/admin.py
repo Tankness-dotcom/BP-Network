@@ -47,6 +47,12 @@ def super_required(f):
 
 # ── dashboard ───────────────────────────────────────────────────────────────
 
+@admin_bp.route("/dashboard")
+@login_required
+def dashboard_redirect():
+    return redirect(url_for("admin.dashboard"))
+
+
 @admin_bp.route("/")
 @login_required
 def dashboard():

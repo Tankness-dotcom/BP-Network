@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initToasts();
   initBulkActions();
   initNewTicketBadge();
+  initAdminAnimations();
 });
 
 // ── mobile nav toggle ──────────────────────────────────────────
@@ -388,3 +389,75 @@ window.BPRich = {
     ta.setSelectionRange(start + 2, start + 2);
   },
 };
+
+// ══════════════════════════════════════════════════════════
+//  ADMIN ANIMATIONS INIT
+// ══════════════════════════════════════════════════════════
+function initAdminAnimations() {
+  if (!document.querySelector('.admin-layout')) return;
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // (i) .admin-topbar.scrolled on scroll
+  var topbar = document.querySelector('.admin-topbar');
+  if (topbar) {
+    var adminMain = document.querySelector('.admin-main');
+    var scrollTarget = adminMain || window;
+    scrollTarget.addEventListener('scroll', function () {
+      var scrollTop = adminMain ? adminMain.scrollTop : (window.scrollY || window.pageYOffset);
+      if (scrollTop > 8) {
+        topbar.classList.add('scrolled');
+      } else {
+        topbar.classList.remove('scrolled');
+      }
+    });
+  }
+
+  if (!prefersReduced) {
+    // (ii) staggered .visible on .stat-card elements
+    document.querySelectorAll('.stat-card').forEach(function (card, i) {
+      setTimeout(function () {
+        card.classList.add('visible');
+      }, i * 100);
+    });
+
+    // (iii) countUp on .stat-value[data-target] elements over 600ms
+    document.querySelectorAll('.stat-value[data-target]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      if (isNaN(target)) return;
+      var start = 0;
+      var duration = 600;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        var elapsed = timestamp - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        el.textContent = Math.round(start + (target - start) * progress);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // (iv) relative timestamps on .rel-time[data-timestamp] elements
+  document.querySelectorAll('.rel-time[data-timestamp]').forEach(function (el) {
+    var ts = parseInt(el.getAttribute('data-timestamp'), 10);
+    if (isNaN(ts)) return;
+    var now = Date.now();
+    var diff = Math.floor((now - ts * 1000) / 1000);
+    var text;
+    if (diff < 60) {
+      text = 'just now';
+    } else if (diff < 3600) {
+      text = Math.floor(diff / 60) + 'm ago';
+    } else if (diff < 86400) {
+      text = Math.floor(diff / 3600) + 'h ago';
+    } else {
+      text = Math.floor(diff / 86400) + 'd ago';
+    }
+    el.textContent = text;
+  });
+}
