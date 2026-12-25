@@ -243,10 +243,10 @@ function initBulkActions() {
   function updateBar() {
     var checked = getChecked();
     if (checked.length > 0) {
-      bar.style.display = "flex";
+      bar.classList.add("open");
       countSpan.textContent = checked.length + " selected";
     } else {
-      bar.style.display = "none";
+      bar.classList.remove("open");
     }
   }
 
@@ -397,6 +397,22 @@ function initAdminAnimations() {
   if (!document.querySelector('.admin-layout')) return;
 
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // (0) Welcome banner greeting + date
+  var greetingEl = document.getElementById('dashGreeting');
+  var dateEl = document.getElementById('dashDate');
+  if (greetingEl || dateEl) {
+    var now = new Date();
+    var hour = now.getHours();
+    var timeLabel = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+    if (greetingEl) {
+      var nameText = greetingEl.textContent.replace(/^Good \w+,/, 'Good ' + timeLabel + ',');
+      greetingEl.textContent = nameText;
+    }
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+  }
 
   // (i) .admin-topbar.scrolled on scroll
   var topbar = document.querySelector('.admin-topbar');

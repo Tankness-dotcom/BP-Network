@@ -2608,6 +2608,292 @@ footer::after {
   }
 }
 
+/* == DASHBOARD PREMIUM == */
+.dash-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.dash-welcome-greeting {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: .3rem;
+}
+
+.dash-welcome-sub {
+  font-size: .88rem;
+  opacity: .8;
+}
+
+.dash-date {
+  font-size: .88rem;
+  opacity: .7;
+}
+
+/* Period segmented control */
+.period-segmented {
+  display: inline-flex;
+  background: var(--bg-alt);
+  border-radius: var(--radius-pill);
+  padding: .2rem;
+  gap: .15rem;
+}
+
+.period-segmented a {
+  display: inline-block;
+  padding: .3rem .9rem;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.period-segmented a.active {
+  background: var(--gradient);
+  color: #ffffff;
+}
+
+.period-segmented a:not(.active):hover {
+  background: rgba(26,74,92,.08);
+}
+
+/* Stat cards — larger grid + icon wraps */
+.stat-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* Stat card entrance animation */
+.stat-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.stat-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.stat-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: .6rem;
+  color: #ffffff;
+}
+
+/* Default teal icon-wrap */
+.stat-card .stat-icon-wrap {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+}
+
+.stat-card.orange .stat-icon-wrap {
+  background: linear-gradient(135deg, #ea6500, var(--orange));
+}
+
+.stat-card.red .stat-icon-wrap {
+  background: linear-gradient(135deg, #b91c1c, var(--red));
+}
+
+.stat-card.blue .stat-icon-wrap {
+  background: linear-gradient(135deg, #1230aa, var(--blue));
+}
+
+.stat-card.green .stat-icon-wrap {
+  background: linear-gradient(135deg, #15803d, #16a34a);
+}
+
+.stat-card.purple .stat-icon-wrap {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.stat-trend {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .3rem;
+}
+
+/* Plan subscriber progress bar */
+.sub-bar-wrap {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-alt);
+  margin-top: .3rem;
+  overflow: hidden;
+}
+
+.sub-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  min-width: 2px;
+}
+
+/* Ref pill — monospace orange */
+.ref-pill {
+  font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+  font-size: .8rem;
+  background: rgba(249,115,22,.1);
+  color: var(--orange);
+  border-radius: .3rem;
+  padding: .1rem .35rem;
+  font-weight: 600;
+}
+
+/* Status dot */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-right: .3rem;
+  vertical-align: middle;
+}
+
+.status-dot-open        { background: var(--orange); }
+.status-dot-in-progress { background: var(--blue); }
+.status-dot-resolved    { background: #16a34a; }
+.status-dot-closed      { background: #94a3b8; }
+
+/* Legend pill for donut chart */
+.legend-pill {
+  display: inline-block;
+  border-radius: .2rem;
+  padding: .15rem .4rem;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* Chart card wrapper */
+.chart-card {
+  /* purely a semantic grouping wrapper — no extra styles needed */
+}
+
+/* == TICKETS LIST PREMIUM == */
+.tickets-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.ticket-count-badge {
+  display: inline-block;
+  background: var(--gradient);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .6rem;
+  margin-left: .5rem;
+  vertical-align: middle;
+}
+
+.filter-panel {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-icon {
+  position: absolute;
+  left: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Bulk bar — fixed bottom, blur, slides up */
+.bulk-bar-premium {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(18,47,59,.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  padding: .85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 200;
+  transform: translateY(100%);
+  transition: transform .3s var(--ease-out-expo, cubic-bezier(0.16,1,0.3,1));
+}
+
+.bulk-bar-premium.open {
+  transform: translateY(0);
+}
+
+/* Table row hover — left orange border highlight */
+.table-wrap tbody tr {
+  transition: background .15s;
+}
+
+.table-wrap tbody tr:hover {
+  background: rgba(26,74,92,.04);
+}
+
+.table-wrap tbody tr:hover td:first-child {
+  border-left: 3px solid var(--orange);
+}
+
+/* Table row zebra tinting */
+.table-wrap tbody tr:nth-child(even) {
+  background: rgba(26,74,92,.03);
+}
+
+.table-wrap tbody tr:nth-child(even):hover {
+  background: rgba(26,74,92,.04);
+}
+
 /* == ADMIN DARK MODE OVERRIDES == */
 [data-theme='dark'] .topbar-breadcrumb {
   color: var(--text);
