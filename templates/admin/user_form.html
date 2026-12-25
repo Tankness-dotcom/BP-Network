@@ -3,27 +3,30 @@
 {% block topbar_title %}{{ 'Edit User' if user else 'Add User' }}{% endblock %}
 
 {% block content %}
+<nav class="admin-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ url_for('admin.users') }}">Staff Users</a>
+  <span>›</span>
+  <span>{{ 'Edit ' + user.name if user else 'Add Staff User' }}</span>
+</nav>
+
 <div class="page-header">
-  <h2>
-    <a href="{{ url_for('admin.users') }}" style="color:var(--muted);font-weight:400;font-size:.9rem;margin-right:.5rem;">← Users</a>
-    {{ 'Edit ' + user.name if user else 'Add Staff User' }}
-  </h2>
+  <h2>{{ 'Edit ' + user.name if user else 'Add Staff User' }}</h2>
 </div>
 
-<div style="max-width:520px;">
+<div class="admin-form-card" style="max-width:520px;">
   <div class="form-wrap">
     <form method="POST" aria-label="{{ 'Edit user' if user else 'Add user' }} form">
       <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-      <div class="form-group">
-        <label for="name">Full Name <span style="color:var(--red)">*</span></label>
-        <input type="text" id="name" name="name" class="form-control"
-               value="{{ user.name if user else form.get('name','') }}" required>
+      <div class="form-group float-field">
+        <input type="text" id="name" name="name" class="form-control float-input"
+               value="{{ user.name if user else form.get('name','') }}" required placeholder=" ">
+        <label class="float-label" for="name">Full Name <span style="color:var(--red)">*</span></label>
       </div>
-      <div class="form-group">
-        <label for="email">Email Address <span style="color:var(--red)">*</span></label>
-        <input type="email" id="email" name="email" class="form-control"
+      <div class="form-group float-field">
+        <input type="email" id="email" name="email" class="form-control float-input"
                value="{{ user.email if user else form.get('email','') }}"
-               {% if user %}readonly{% else %}required{% endif %}>
+               {% if user %}readonly{% else %}required{% endif %} placeholder=" ">
+        <label class="float-label" for="email">Email Address {% if not user %}<span style="color:var(--red)">*</span>{% endif %}</label>
         {% if user %}<small style="color:var(--muted);font-size:.78rem;">Email cannot be changed.</small>{% endif %}
       </div>
       <div class="form-group">
@@ -34,11 +37,11 @@
           <option value="super_admin" {% if (user.role if user else '') == 'super_admin' %}selected{% endif %}>Super Admin</option>
         </select>
       </div>
-      <div class="form-group">
-        <label for="password">Password {% if not user %}<span style="color:var(--red)">*</span>{% else %}<small style="font-weight:400;color:var(--muted);">(leave blank to keep current)</small>{% endif %}</label>
-        <input type="password" id="password" name="password" class="form-control"
+      <div class="form-group float-field">
+        <input type="password" id="password" name="password" class="form-control float-input"
                {% if not user %}required{% endif %} autocomplete="new-password"
-               placeholder="{% if user %}Leave blank to keep unchanged{% else %}At least 8 characters{% endif %}">
+               placeholder=" ">
+        <label class="float-label" for="password">Password {% if not user %}<span style="color:var(--red)">*</span>{% else %}<small style="font-weight:400;color:var(--muted);">(leave blank to keep)</small>{% endif %}</label>
       </div>
       {% if user %}
       <div class="form-group">

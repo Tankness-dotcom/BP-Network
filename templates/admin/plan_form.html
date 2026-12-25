@@ -10,15 +10,32 @@
   </h2>
 </div>
 
-<div style="max-width:540px;">
-  <div class="form-wrap">
-    <form method="POST" aria-label="{{ 'Edit plan' if plan else 'Add plan' }} form">
-      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-      <div class="form-group">
-        <label for="name">Plan Name <span style="color:var(--red)">*</span></label>
-        <input type="text" id="name" name="name" class="form-control" value="{{ plan.name if plan else form.get('name','') }}" required placeholder="e.g. Premium">
+<div class="form-wrap">
+  <form method="POST" aria-label="{{ 'Edit plan' if plan else 'Add plan' }} form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="admin-form-two-col">
+      <div class="admin-form-col-main">
+        <div class="admin-form-section-label">Plan Details</div>
+        <div class="form-group">
+          <label for="name">Plan Name <span style="color:var(--red)">*</span></label>
+          <input type="text" id="name" name="name" class="form-control" value="{{ plan.name if plan else form.get('name','') }}" required placeholder="e.g. Premium">
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" class="form-control" rows="3">{{ plan.description if plan else form.get('description','') }}</textarea>
+        </div>
+        {% if plan %}
+        <div class="form-group">
+          <label for="active">Status</label>
+          <select id="active" name="active" class="form-control">
+            <option value="1" {% if plan.active %}selected{% endif %}>Active</option>
+            <option value="0" {% if not plan.active %}selected{% endif %}>Inactive</option>
+          </select>
+        </div>
+        {% endif %}
       </div>
-      <div class="form-row">
+      <div class="admin-form-col-side">
+        <div class="admin-form-section-label">Pricing &amp; Speed</div>
         <div class="form-group">
           <label for="speed">Speed <span style="color:var(--red)">*</span></label>
           <input type="text" id="speed" name="speed" class="form-control" value="{{ plan.speed if plan else form.get('speed','') }}" placeholder="e.g. 100 Mbps" required>
@@ -28,24 +45,11 @@
           <input type="number" id="price" name="price" class="form-control" step="0.01" min="0" value="{{ plan.price if plan else form.get('price','') }}" required>
         </div>
       </div>
-      <div class="form-group">
-        <label for="description">Description</label>
-        <textarea id="description" name="description" class="form-control" rows="3">{{ plan.description if plan else form.get('description','') }}</textarea>
-      </div>
-      {% if plan %}
-      <div class="form-group">
-        <label for="active">Status</label>
-        <select id="active" name="active" class="form-control">
-          <option value="1" {% if plan.active %}selected{% endif %}>Active</option>
-          <option value="0" {% if not plan.active %}selected{% endif %}>Inactive</option>
-        </select>
-      </div>
-      {% endif %}
-      <div style="display:flex;gap:.75rem;">
-        <button type="submit" class="btn btn-primary">{{ 'Save Changes' if plan else 'Create Plan' }}</button>
-        <a href="{{ url_for('admin.plans') }}" class="btn btn-ghost">Cancel</a>
-      </div>
-    </form>
-  </div>
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Save Changes' if plan else 'Create Plan' }}</button>
+      <a href="{{ url_for('admin.plans') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
 </div>
 {% endblock %}

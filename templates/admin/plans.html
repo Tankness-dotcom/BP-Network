@@ -8,27 +8,29 @@
   <a href="{{ url_for('admin.plan_add') }}" class="btn btn-primary btn-sm">+ Add Plan</a>
 </div>
 
-<div class="table-wrap">
-  <table aria-label="Plans list">
-    <thead>
-      <tr><th>Name</th><th>Speed</th><th>Price (GHS)</th><th>Subscribers</th><th>Status</th><th>Description</th><th></th></tr>
-    </thead>
-    <tbody>
-      {% for p in plans %}
-      <tr>
-        <td><strong>{{ p.name }}</strong></td>
-        <td><span style="font-size:.85rem;font-weight:600;color:var(--teal);">{{ p.speed }}</span></td>
-        <td>₱{{ "%.0f"|format(p.price) }}</td>
-        <td>{{ p.subscriber_count }}</td>
-        <td>
-          {% if p.active %}<span class="badge badge-active">Active</span>
-          {% else %}<span class="badge badge-inactive">Inactive</span>{% endif %}
-        </td>
-        <td style="font-size:.85rem;color:var(--muted);max-width:260px;">{{ p.description }}</td>
-        <td><a href="{{ url_for('admin.plan_edit', pid=p.id) }}" class="btn btn-xs btn-ghost">Edit</a></td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<div class="admin-plan-grid">
+  {% for p in plans %}
+  <div class="admin-plan-card {% if not p.active %}admin-plan-inactive{% endif %}">
+    <div class="admin-plan-card-header">
+      <span class="admin-plan-name">{{ p.name }}</span>
+      {% if p.active %}
+        <span class="badge badge-active">Active</span>
+      {% else %}
+        <span class="badge badge-inactive">Inactive</span>
+      {% endif %}
+    </div>
+    <div class="admin-plan-card-body">
+      <div class="admin-plan-speed">{{ p.speed }}</div>
+      <div class="admin-plan-price">₱{{ '%.0f'|format(p.price) }}<span>/mo</span></div>
+      <div class="admin-plan-subs"><span>{{ p.subscriber_count }}</span> subscriber{{ 's' if p.subscriber_count != 1 }}</div>
+      {% if p.description %}
+        <p class="admin-plan-desc">{{ p.description }}</p>
+      {% endif %}
+    </div>
+    <div class="admin-plan-card-footer">
+      <a href="{{ url_for('admin.plan_edit', pid=p.id) }}" class="btn btn-ghost btn-sm">Edit Plan</a>
+    </div>
+  </div>
+  {% endfor %}
 </div>
 {% endblock %}

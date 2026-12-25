@@ -3151,3 +3151,293 @@ footer::after {
   background: var(--bg-alt);
 }
 
+
+/* -- Plans card grid ----------------------------------------- */
+.admin-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.admin-plan-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform .2s var(--ease-out-expo), box-shadow .2s;
+}
+
+.admin-plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-plan-inactive {
+  opacity: .65;
+}
+
+.admin-plan-card-header {
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-plan-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+}
+
+.admin-plan-card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.admin-plan-speed {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+  margin-bottom: .25rem;
+}
+
+.admin-plan-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: .5rem;
+}
+
+.admin-plan-price span {
+  font-size: .8rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.admin-plan-subs {
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.admin-plan-desc {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-top: .5rem;
+  line-height: 1.55;
+}
+
+.admin-plan-card-footer {
+  padding: .75rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* -- Plan form two-column layout ----------------------------- */
+.admin-form-two-col {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .admin-form-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-form-section-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: .75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .4rem;
+}
+
+/* -- User avatar cells --------------------------------------- */
+.user-avatar-cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ua-gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.ua-blue { background: linear-gradient(135deg, var(--blue-dark, #1230aa), var(--blue)); }
+.ua-teal { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); }
+
+.badge-staff {
+  background: rgba(26, 74, 92, .12);
+  color: var(--teal-dark);
+}
+
+/* -- Chat list badges ---------------------------------------- */
+.msg-count-badge {
+  display: inline-block;
+  background: rgba(26,74,92,.1);
+  color: var(--teal-dark);
+  font-size: .75rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  padding: .1rem .45rem;
+}
+
+.chat-ts {
+  font-size: .68rem;
+  color: var(--muted);
+  margin-top: .2rem;
+}
+
+/* -- Audit timeline ------------------------------------------ */
+.audit-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.audit-entry {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  background: white;
+  border-radius: var(--radius);
+  padding: .85rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.audit-action-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .2rem .8rem;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.audit-login    { background: rgba(26,60,170,.1);  color: var(--blue); }
+.audit-ticket   { background: rgba(26,74,92,.1);   color: var(--teal); }
+.audit-customer { background: rgba(22,163,74,.1);  color: #15803d; }
+.audit-user     { background: rgba(249,115,22,.12); color: var(--orange-dark, #c2410c); }
+
+.audit-actor  { font-weight: 600; font-size: .88rem; color: var(--text); }
+.audit-target { color: var(--muted); font-size: .85rem; margin-left: .3rem; }
+.audit-detail { color: var(--muted); font-size: .82rem; margin-left: .3rem; font-style: italic; }
+
+.audit-meta {
+  text-align: right;
+  font-size: .78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.audit-ip {
+  display: block;
+  font-size: .72rem;
+}
+
+/* -- Error page ---------------------------------------------- */
+.error-page {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.error-code {
+  font-size: clamp(5rem, 18vw, 10rem);
+  font-weight: 900;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: .6;
+  color: var(--teal);
+}
+
+.error-title {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 420px;
+  margin-bottom: 1.5rem;
+}
+
+/* -- Admin dark mode overrides (FEAT-004) -------------------- */
+[data-theme='dark'] .sidebar {
+  background: linear-gradient(180deg, #060d14 0%, #0a1a24 40%, #0d2030 100%);
+}
+
+[data-theme='dark'] .admin-topbar {
+  background: #111827;
+  border-bottom-color: #1e2d3d;
+}
+
+[data-theme='dark'] .stat-card {
+  background: #1e2635;
+  border-color: #2d3a4e;
+}
+
+[data-theme='dark'] .stat-card .stat-value {
+  color: var(--text);
+}
+
+[data-theme='dark'] .stat-card:hover {
+  box-shadow: 0 0 0 1px var(--teal) inset;
+}
+
+[data-theme='dark'] .dash-welcome {
+  background: linear-gradient(135deg, #060d14, #0d2030);
+}
+
+[data-theme='dark'] .admin-plan-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .audit-entry {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .ticket-hero-card header {
+  background: linear-gradient(135deg, #060d14, #0d2030);
+}
+
+[data-theme='dark'] .customer-profile-card {
+  background: var(--surface);
+}
+
+[data-theme='dark'] .filter-panel {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme='dark'] .bulk-bar-premium {
+  background: rgba(6, 13, 20, .97);
+}

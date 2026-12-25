@@ -459,20 +459,26 @@ function initAdminAnimations() {
   }
 
   // (iv) relative timestamps on .rel-time[data-timestamp] elements
+  // Supports both ISO 8601 strings (from Jinja .isoformat()) and UNIX integer seconds
   document.querySelectorAll('.rel-time[data-timestamp]').forEach(function (el) {
-    var ts = parseInt(el.getAttribute('data-timestamp'), 10);
-    if (isNaN(ts)) return;
-    var now = Date.now();
-    var diff = Math.floor((now - ts * 1000) / 1000);
+    var raw = el.getAttribute('data-timestamp');
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) {
+      // fall back: try treating it as a UNIX timestamp in seconds
+      var ts = parseInt(raw, 10);
+      if (isNaN(ts)) return;
+      d = new Date(ts * 1000);
+    }
+    var diff = Math.round((Date.now() - d) / 60000); // minutes
     var text;
-    if (diff < 60) {
+    if (diff < 1) {
       text = 'just now';
-    } else if (diff < 3600) {
-      text = Math.floor(diff / 60) + 'm ago';
-    } else if (diff < 86400) {
-      text = Math.floor(diff / 3600) + 'h ago';
+    } else if (diff < 60) {
+      text = diff + 'm ago';
+    } else if (diff < 1440) {
+      text = Math.round(diff / 60) + 'h ago';
     } else {
-      text = Math.floor(diff / 86400) + 'd ago';
+      text = Math.round(diff / 1440) + 'd ago';
     }
     el.textContent = text;
   });
